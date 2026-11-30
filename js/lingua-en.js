@@ -28,17 +28,13 @@ export default {
   "Animazione precipitazioni": "Precipitation animation",
   "Neve e pioggia ora per ora sulla mappa": "Snow and rain hour by hour on the map",
   "Come leggere i dati, fonti, calibrazione": "How to read the data, sources, calibration",
-  "Chi ha fatto il sito, CV, diritti": "Who built the site, CV, rights",
   "Spot per zona": "Spots by area",
   "{n} spot": "{n} spots",
   "FreeRide in Dolomites, home": "FreeRide in Dolomites, home",
   "Contatti e informazioni": "Contact and information",
-  "Ideato, progettato e realizzato da": "Conceived, designed and built by",
-  ", ingegnere informatico.": ", software engineer.",
   "Curriculum": "CV",
   "Guida e fonti": "Guide & sources",
-  "© 2026 Francesco Fabbro. Tutti i diritti riservati: codice, grafica, testi, nome e logo di FreeRide in Dolomites non possono essere copiati, modificati o riutilizzati senza permesso scritto.":
-    "© 2026 Francesco Fabbro. All rights reserved: the code, design, texts, name and logo of FreeRide in Dolomites may not be copied, modified or reused without written permission.",
+  "© 2026 Francesco Fabbro – Tutti i diritti riservati": "© 2026 Francesco Fabbro – All rights reserved",
   "Dati e immagini di terzi restano dei rispettivi titolari: meteo © Open-Meteo.com (CC BY 4.0) · bollettini valanghe AINEVA ed Euregio · stazioni Meteo Alto Adige, Meteotrentino e ARPAV · webcam © dei rispettivi gestori · mappe © OpenStreetMap e OpenTopoMap.":
     "Third-party data and images belong to their owners: weather © Open-Meteo.com (CC BY 4.0) · avalanche bulletins AINEVA and Euregio · stations Meteo Alto Adige, Meteotrentino and ARPAV · webcams © their operators · maps © OpenStreetMap and OpenTopoMap.",
   "Chiudi": "Close",

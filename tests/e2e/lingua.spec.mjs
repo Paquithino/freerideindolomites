@@ -11,7 +11,8 @@ test.describe("Versione inglese e badge lingua", () => {
     await expect(b.locator('[data-lingua="it"]')).toHaveAttribute("href", "./");
     await expect(page.locator("#hero")).toContainText("At a glance");
     await expect(page.locator("footer.piede")).toContainText("All rights reserved");
-    await expect(page.locator("footer.piede")).toContainText("software engineer");
+    await expect(page.locator("footer.piede")).toContainText("© 2026 Francesco Fabbro – All rights reserved");
+    await expect(page.locator("footer.piede")).toContainText("From a rider to the riders");
     if(info.project.name === "desktop") await expect(page.locator('.hnav a[data-tab="previsione"]')).toHaveText("Forecast");
     await expect(page.locator("body")).not.toContainText("Pericolo valanghe fino a");
     if(FOTO) await page.screenshot({path: `${FOTO}/${info.project.name}-home-en.png`});

@@ -22,7 +22,9 @@ test.describe("Contatti, autore e diritti", () => {
       else await apri(page, url || "", {modo: "completa"});
       const f = page.locator("footer.piede");
       await f.scrollIntoViewIfNeeded();
-      await expect(f).toContainText("Francesco Fabbro, ingegnere informatico");
+      await expect(f).toContainText("From a rider to the riders");
+      await expect(f).toContainText("© 2026 Francesco Fabbro – Tutti i diritti riservati");
+      await expect(f).not.toContainText("ingegnere informatico");
       await expect(f).toContainText("Tutti i diritti riservati");
       await expect(f.locator('a[href="contatti/"]')).toBeVisible();
       await expect(f.locator('a[href="https://paquithino.github.io"]').first()).toBeVisible();
