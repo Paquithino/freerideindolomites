@@ -1,6 +1,6 @@
 # Calibrazione dei modelli
 
-Generata il 2026-11-19 su 28 stazioni nivometriche (Alto Adige: open data Provincia di Bolzano, CC0; Veneto: ARPAV – Centro Valanghe di Arabba) e 8028 giornate negli inverni 2023-24, 2024-25, 2025-26, 2026-27.
+Generata il 2026-12-01 su 28 stazioni nivometriche (Alto Adige: open data Provincia di Bolzano, CC0; Veneto: ARPAV – Centro Valanghe di Arabba) e 8100 giornate negli inverni 2023-24, 2024-25, 2025-26, 2026-27.
 
 Neve misurata = aumento dell'altezza neve tra le 8:00 di un giorno e le 8:00 del giorno dopo (la neve che "resta", al netto dell'assestamento). Contano le giornate con almeno 1 cm misurato o previsto.
 
@@ -8,11 +8,11 @@ Neve misurata = aumento dell'altezza neve tra le 8:00 di un giorno e le 8:00 del
 
 | Modello | Giornate con neve | Nevicate ≥5 cm | Fattore relativo | Errore medio (cm) | Peso |
 |---|---|---|---|---|---|
-| ICON · DWD (Germania) | 2380 | 1359 | ×1,06 | 4,8 | 0,91 |
-| ICON-2I · ItaliaMeteo | 609 | 305 | ×0,87 | 3,9 | 1,12 |
-| ECMWF (Europa) | 889 | 411 | ×1,03 | 4,1 | 1,07 |
-| GFS · NOAA (USA) | 1694 | 875 | ×1,12 | 4,7 | 0,94 |
-| Météo-France | 2183 | 1136 | ×0,94 | 4,5 | 0,97 |
+| ICON · DWD (Germania) | 2415 | 1379 | ×1,06 | 4,8 | 0,91 |
+| ICON-2I · ItaliaMeteo | 631 | 318 | ×0,87 | 3,9 | 1,12 |
+| ECMWF (Europa) | 923 | 432 | ×1,02 | 4,1 | 1,07 |
+| GFS · NOAA (USA) | 1726 | 895 | ×1,12 | 4,7 | 0,94 |
+| Météo-France | 2218 | 1154 | ×0,95 | 4,6 | 0,96 |
 
 Fattore relativo: corregge le differenze tra modelli (la media è 1). Peso > 1: sbaglia meno della media. Scala comune non applicata: ×1,02 (la neve misurata come aumento dell'altezza neve è sempre un po' meno di quella caduta).
 
@@ -22,11 +22,11 @@ Quanta neve prevedeva ogni modello rispetto a quella misurata (1 = giusto, 0,7 =
 
 | Modello | 1 giorno prima | 2 giorni prima | 3 giorni prima |
 |---|---|---|---|
-| ICON · DWD (Germania) | 0,96 (616) | 0,65 (616) | 0,59 (616) |
-| ICON-2I · ItaliaMeteo | 1,06 (216) | 0,83 (212) | – |
-| ECMWF (Europa) | 0,9 (181) | 0,81 (193) | 0,56 (193) |
-| GFS · NOAA (USA) | 0,76 (392) | 0,65 (387) | 0,68 (381) |
-| Météo-France | 0,84 (459) | 0,72 (459) | 0,65 (459) |
+| ICON · DWD (Germania) | 0,96 (626) | 0,65 (626) | 0,6 (626) |
+| ICON-2I · ItaliaMeteo | 1,06 (226) | 0,84 (222) | – |
+| ECMWF (Europa) | 0,9 (191) | 0,82 (203) | 0,58 (203) |
+| GFS · NOAA (USA) | 0,76 (402) | 0,65 (397) | 0,68 (391) |
+| Météo-France | 0,83 (469) | 0,73 (469) | 0,65 (469) |
 
 ## Verifica fuori campione
 
@@ -34,9 +34,9 @@ Per ogni inverno i fattori sono calcolati sugli altri inverni e messi alla prova
 
 | Anticipo | Giornate | Errore medio prima → dopo | Nevicate ≥10 cm prese | Neve prevista nelle nevicate ≥10 cm | Falsi allarmi |
 |---|---|---|---|---|---|
-| 1 giorno/i | 2336 | 4 → 4,1 cm | 559 → 566 su 616 | 0,87 → 0,92 | 19 → 24 |
-| 2 giorno/i | 2419 | 4,1 → 4,2 cm | 497 → 503 su 616 | 0,67 → 0,71 | 14 → 35 |
-| 3 giorno/i | 2516 | 5,3 → 5,5 cm | 409 → 436 su 616 | 0,52 → 0,64 | 35 → 62 |
+| 1 giorno/i | 2370 | 4 → 4,1 cm | 569 → 574 su 626 | 0,87 → 0,92 | 20 → 26 |
+| 2 giorno/i | 2458 | 4,1 → 4,2 cm | 504 → 511 su 626 | 0,67 → 0,72 | 14 → 39 |
+| 3 giorno/i | 2539 | 5,2 → 5,5 cm | 415 → 437 su 626 | 0,52 → 0,62 | 35 → 57 |
 
 ## Regimi dei venti (tutte le stazioni)
 
@@ -45,46 +45,46 @@ Rapporto tra neve misurata e prevista (mediana dei modelli, 1 giorno prima): sop
 | Regime | Giornate | Misurata (cm) | Prevista (cm) | Rapporto |
 |---|---|---|---|---|
 | N | 180 | 997 | 1047 | 0,95 |
-| SW | 862 | 5402 | 4852 | 1,11 |
-| SE | 388 | 5298 | 5997 | 0,88 |
-| CALM | 585 | 2613 | 2363 | 1,11 |
+| SW | 875 | 5433 | 4899 | 1,11 |
+| SE | 394 | 5381 | 6078 | 0,89 |
+| CALM | 591 | 2619 | 2408 | 1,09 |
 | NE | 104 | 631 | 568 | 1,11 |
-| W | 167 | 432 | 246 | 1,76 |
+| W | 176 | 512 | 298 | 1,72 |
 
-## Zona: Alto Adige (3071 giornate)
+## Zona: Alto Adige (3143 giornate)
 
 Nevicate di almeno 10 cm: neve prevista rispetto a quella misurata.
 
 | Modello | 1 giorno | 2 giorni | 3 giorni |
 |---|---|---|---|
-| ICON · DWD (Germania) | 0,92 (147) | 0,59 (147) | 0,55 (147) |
-| ICON-2I · ItaliaMeteo | 1,04 (57) | 0,78 (57) | – |
-| ECMWF (Europa) | 0,91 (47) | 0,82 (50) | 0,58 (50) |
-| GFS · NOAA (USA) | 0,75 (92) | 0,57 (90) | 0,51 (90) |
-| Météo-France | 0,71 (147) | 0,63 (147) | 0,54 (147) |
+| ICON · DWD (Germania) | 0,92 (157) | 0,62 (157) | 0,57 (157) |
+| ICON-2I · ItaliaMeteo | 1,07 (67) | 0,83 (67) | – |
+| ECMWF (Europa) | 0,9 (57) | 0,88 (60) | 0,63 (60) |
+| GFS · NOAA (USA) | 0,73 (102) | 0,55 (100) | 0,54 (100) |
+| Météo-France | 0,69 (157) | 0,65 (157) | 0,53 (157) |
 
 Fattori usati dal sito per gli spot di questa zona (alta-badia, val-gardena, val-di-fassa, tre-cime, plan-de-corones, alpe-di-siusi, latemar, plose):
 
 | Modello | Fattore | Peso |
 |---|---|---|
-| ICON · DWD (Germania) | ×1,05 | 0,93 |
-| ICON-2I · ItaliaMeteo | ×0,88 | 1,11 |
-| ECMWF (Europa) | ×0,95 | 1,09 |
-| GFS · NOAA (USA) | ×1,09 | 0,97 |
-| Météo-France | ×1,04 | 0,89 |
+| ICON · DWD (Germania) | ×1,04 | 0,94 |
+| ICON-2I · ItaliaMeteo | ×0,87 | 1,12 |
+| ECMWF (Europa) | ×0,94 | 1,09 |
+| GFS · NOAA (USA) | ×1,1 | 0,96 |
+| Météo-France | ×1,06 | 0,89 |
 
-Verifica fuori campione a 1 giorno con i fattori di zona: nevicate ≥10 cm prese 131 → 134 su 147, falsi allarmi 9 → 27.
+Verifica fuori campione a 1 giorno con i fattori di zona: nevicate ≥10 cm prese 141 → 145 su 157, falsi allarmi 10 → 29.
 
 Regimi dei venti (rapporto misurata / prevista, 1 giorno prima):
 
 | Regime | Giornate | Misurata (cm) | Prevista (cm) | Rapporto |
 |---|---|---|---|---|
 | N | 79 | 407 | 406 | 1 |
-| SW | 300 | 1309 | 1357 | 0,96 |
-| SE | 128 | 1364 | 1231 | 1,11 |
-| CALM | 227 | 876 | 808 | 1,08 |
+| SW | 313 | 1340 | 1404 | 0,95 |
+| SE | 134 | 1447 | 1312 | 1,1 |
+| CALM | 233 | 882 | 854 | 1,03 |
 | NE | 36 | 89 | 145 | 0,62 |
-| W | 69 | 174 | 91 | 1,92 |
+| W | 78 | 254 | 143 | 1,77 |
 
 ## Zona: Veneto (4957 giornate)
 
