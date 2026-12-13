@@ -77,7 +77,68 @@ export async function bollettiniInInglese(){
 export const bMax = b => Math.max(0, ...(b.dangerRatings || []).map(r => DLEV[r.mainValue] || 0));
 export const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/* Bollettino per uno spot: prima la micro-regione esatta, altrimenti il massimo del servizio (dichiarato) */
+/* =========================================================
+   LETTURA DEL BOLLETTINO ALLE QUOTE DELLO SPOT
+   Nessun dato inventato: si confrontano solo le quote scritte nel bollettino
+   (es. "sopra 2.200 m") con le quote dello spot (base, metà, vetta).
+   Se il bollettino usa il "limite del bosco" la quota non è un numero:
+   allora quel grado vale per tutte le quote (si resta dalla parte della prudenza) e lo si dice.
+   ========================================================= */
+export const QUOTE_NOMI = {top: "Vetta", mid: "Metà", base: "Base"};
+export function quoteSpot(spot){
+  const q = spot.q || {};
+  const out = [["top", q.top], ["mid", q.mid], ["base", q.base]].filter(x => x[1] != null);
+  return out.length ? out : [["top", spot.elev]];
+}
+/* vale a quella quota? true / false / null (quota "limite del bosco": non si sa) */
+export function valeAQuota(e, z){
+  if(!e || (e.lowerBound == null && e.upperBound == null)) return true;
+  const lo = e.lowerBound, up = e.upperBound;
+  if(lo === "treeline" || up === "treeline") return null;
+  if(lo != null && z < +lo) return false;
+  if(up != null && z > +up) return false;
+  return true;
+}
+const PERIODI = b => {
+  const p = new Set((b.dangerRatings || []).map(r => r.validTimePeriod).filter(x => x === "earlier" || x === "later"));
+  return p.size ? ["earlier", "later"] : ["all_day"];
+};
+const valeNelPeriodo = (r, per) => per === "all_day" || !r.validTimePeriod || r.validTimePeriod === "all_day" || r.validTimePeriod === per;
+/* grado per ogni quota dello spot (e per mattino/pomeriggio se il bollettino li distingue) */
+export function livelliAQuote(spot, b){
+  const periodi = PERIODI(b);
+  let incerto = false;
+  const righe = quoteSpot(spot).map(([k, z]) => {
+    const liv = {};
+    for(const per of periodi){
+      let l = 0;
+      for(const r of b.dangerRatings || []){
+        if(!valeNelPeriodo(r, per)) continue;
+        const v = valeAQuota(r.elevation, z);
+        if(v === false) continue;
+        if(v === null) incerto = true;
+        l = Math.max(l, DLEV[r.mainValue] || 0);
+      }
+      liv[per] = l;
+    }
+    return {k, z, liv, max: Math.max(...Object.values(liv))};
+  });
+  return {periodi, righe, max: Math.max(0, ...righe.map(r => r.max)), incerto,
+    sale: periodi.length > 1 && righe.some(r => r.liv.later > r.liv.earlier)};
+}
+/* quali quote dello spot tocca un problema valanghivo */
+export function quoteDelProblema(spot, p){
+  const q = quoteSpot(spot), hit = q.filter(([, z]) => valeAQuota(p.elevation, z) !== false).map(([k]) => k);
+  return {quote: hit, incerto: q.some(([, z]) => valeAQuota(p.elevation, z) === null)};
+}
+/* tendenza ufficiale per il giorno dopo (solo quello che c'è scritto) */
+export function tendenza(b){
+  const td = (b.tendency || []).find(x => TEND[x.tendencyType]);
+  return td ? {tipo: td.tendencyType, fino: td.validTime && td.validTime.endTime} : null;
+}
+
+/* Bollettino per uno spot: prima la micro-regione esatta, altrimenti il massimo del servizio (dichiarato).
+   level = grado più alto ALLE QUOTE DELLO SPOT (base → vetta); levelZona = grado più alto del bollettino */
 export function avForSpot(spot){
   const matched = [], all = [], names = new Set(), provs = [];
   for(const p of spot.av.p){
@@ -93,8 +154,13 @@ export function avForSpot(spot){
   }
   if(!all.length) return null;
   const exact = matched.length > 0, pool = exact ? matched : all;
-  const best = pool.reduce((a, b) => bMax(b) > bMax(a) ? b : a, pool[0]);
-  return {b: best, level: bMax(best), exact, names: [...names], provs};
+  // se lo spot ricade in più bollettini (es. Sella tra Alto Adige, Trentino e Veneto) vale il più severo alle sue quote
+  const conQuote = pool.map(b => ({b, q: livelliAQuote(spot, b)}));
+  const best = conQuote.reduce((a, x) => x.q.max > a.q.max || (x.q.max === a.q.max && bMax(x.b) > bMax(a.b)) ? x : a, conQuote[0]);
+  const problemi = (best.b.avalancheProblems || []).filter(p => PROB[p.problemType] && !["favourable_situation", "no_distinct_avalanche_problem"].includes(p.problemType))
+    .map(p => ({p, ...quoteDelProblema(spot, p)}));
+  return {b: best.b, level: exact ? best.q.max : bMax(best.b), levelZona: bMax(best.b), quote: best.q, exact, names: [...names], provs,
+    problemi, tendenza: tendenza(best.b)};
 }
 
 export function aspectRose(aspects){
@@ -179,6 +245,33 @@ export function bollettiniPerServizio(spots){
   return out;
 }
 
+const nquota = z => (+z).toLocaleString(loc()) + " m";
+const nomiQuote = ks => ks.map(k => t(QUOTE_NOMI[k])).join(", ");
+const espo = p => p.aspects && p.aspects.length ? aspIt(p.aspects.join(", ")) : "";
+/* riquadro "alle quote di questo spot": il bollettino confrontato con base, metà e vetta */
+export function quoteSpotHTML(spot, av){
+  if(!av || !av.exact || !av.quote) return "";
+  const Q = av.quote, due = Q.periodi.length > 1;
+  const cella = l => `<td>${dsq(l)} <span>${t(DNAME[l] || "n.d.")}</span></td>`;
+  const tab = `<table class="avq-tab"><thead><tr><th></th>${due ? `<th>${t("mattino")}</th><th>${t("pomeriggio")}</th>` : `<th>${t("grado")}</th>`}</tr></thead><tbody>
+    ${Q.righe.map(r => `<tr><th><b>${t(QUOTE_NOMI[r.k])}</b><span>${nquota(r.z)}</span></th>${Q.periodi.map(p => cella(r.liv[p])).join("")}</tr>`).join("")}</tbody></table>`;
+  const note = [];
+  if(Q.sale) note.push(`<p class="avq-n su">↗ ${t("Il bollettino dà un grado più alto nel pomeriggio: il pericolo sale durante la giornata.")}</p>`);
+  if(Q.incerto) note.push(`<p class="avq-n">${t("Il bollettino indica le quote rispetto al limite del bosco, non in metri: qui il grado più alto è applicato a tutte le quote dello spot.")}</p>`);
+  const dentro = av.problemi.filter(x => x.quote.length), fuori = av.problemi.filter(x => !x.quote.length);
+  const prob = dentro.length ? `<div class="avq-p"><h5>${t("Problemi valanghivi alle quote dello spot")}</h5><ul>${dentro.map(({p, quote, incerto}) =>
+      `<li>${aspectRose(p.aspects)}<div><b>${esc(t(PROB[p.problemType]))}</b>
+        <span>${t("riguarda")}: <b>${incerto ? t("dipende dal limite del bosco") : nomiQuote(quote)}</b> · ${elevText(p.elevation)}</span>
+        ${espo(p) ? `<span>${t("esposizioni")}: <b>${esc(espo(p))}</b></span>` : `<span>${t("tutte le esposizioni")}</span>`}
+        ${[p.avalancheSize ? t("valanghe {d}", {d: t(SIZE[p.avalancheSize] || String(p.avalancheSize))}) : "", FREQ[p.frequency] ? t(FREQ[p.frequency]) : "", p.validTimePeriod === "later" ? t("pomeriggio") : p.validTimePeriod === "earlier" ? t("mattino") : ""].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}
+      </div></li>`).join("")}</ul></div>`
+    : `<p class="avq-n">${t("Il bollettino non segnala problemi valanghivi specifici alle quote di questo spot.")}</p>`;
+  const fuoriHTML = fuori.length ? `<p class="avq-n">${t("Segnalati dal bollettino ma fuori dalle quote dello spot ({da} – {a}):", {da: nquota(Math.min(...Q.righe.map(r => r.z))), a: nquota(Math.max(...Q.righe.map(r => r.z)))})} ${fuori.map(({p}) => `${esc(t(PROB[p.problemType]))} (${elevText(p.elevation)})`).join(", ")}.</p>` : "";
+  const td = av.tendenza ? `<p class="avq-n">${t("Tendenza indicata dal bollettino")}${av.tendenza.fino ? " " + t("fino a") + " " + esc(ora(av.tendenza.fino)) : ""}: <b>${t(TEND[av.tendenza.tipo])}</b></p>` : "";
+  return `<div class="avq"><h4>${t("Alle quote di questo spot")}</h4>${tab}${note.join("")}${prob}${fuoriHTML}${td}
+    <p class="small">${t("Lettura automatica del bollettino ufficiale: quote ed esposizioni sono quelle scritte dal servizio valanghe, confrontate con le quote dello spot. Nessun dato è stimato.")}</p></div>`;
+}
+
 export function avBlockHTML(spot){
   const av = avForSpot(spot);
   if(!av){
@@ -190,7 +283,8 @@ export function avBlockHTML(spot){
   const tend = (b.tendency || []).map(x => TEND[x.tendencyType]).filter(Boolean).map(x => t(x))[0];
   const prov = av.provs.map(p => t(PROV_NAME[p])).join(" / ");
   const testi = testiHTML(b);
-  return `${gradiHTML(b)}
+  const qs = quoteSpotHTML(spot, av);
+  return `${qs}${qs ? `<h4 class="avq-zona">${t("Bollettino della zona")}</h4>` : ""}${gradiHTML(b)}
     ${hl ? `<p class="hl">${esc(hl)}</p>` : ""}
     ${tend ? `<p class="note" style="margin-top:6px">${t("Tendenza")}: <b>${tend}</b></p>` : ""}
     ${problemiHTML(b) ? `<div style="margin-top:10px"><div class="note" style="margin-bottom:2px">${t("Problemi valanghivi")}</div>${problemiHTML(b)}</div>` : ""}

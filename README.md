@@ -175,6 +175,13 @@ Ogni sezione e ogni spot ha il suo indirizzo vero (prima era tutto in una pagina
 - In sviluppo (`npm run dev`) gli indirizzi funzionano lo stesso. Per provare la build in locale: `SITO_URL=http://localhost:4173/ npm run build && npm run preview`.
 - Google: registra il sito in **Google Search Console** e invia `sitemap.xml`. Su GitHub Pages senza dominio il file `robots.txt` non è alla radice del dominio, quindi conta solo la sitemap inviata a mano; con il dominio tuo vale anche robots.txt.
 
+## Bollettino valanghe alle quote dello spot
+
+Il sito non stima né modifica il pericolo: legge il bollettino ufficiale (formato CAAML) e lo confronta con le quote dello spot (base, metà, vetta, in `js/config.js`).
+- Grado per quota (e per mattino/pomeriggio se il bollettino li distingue), problemi valanghivi che toccano le quote dello spot con esposizioni, tendenza: `livelliAQuote`, `quoteDelProblema`, `quoteSpotHTML` in `js/valanghe.js`.
+- Se il bollettino indica le quote rispetto al "limite del bosco" (non in metri) si applica il grado più alto a tutte le quote e lo si scrive.
+- Ogni spot è agganciato alla sua micro-regione con il codice ufficiale (`av.ids`, es. `IT-32-BZ-18-02` = Dolomiti di Gardena); le parole chiave (`av.kw`) restano come riserva.
+
 ## Versione inglese
 
 Il sito esiste in italiano (predefinito) e in inglese. La lingua la decide l'indirizzo: tutto quello che inizia con `en/` è inglese

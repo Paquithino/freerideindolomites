@@ -75,9 +75,11 @@ test.describe("Ora per ora: 14 giorni indietro + previsione", () => {
     await apri(page, "#spot-marmolada", {modo: "completa", storico: conStorico()});
     const box = page.locator(".o-hour");
     await box.scrollIntoViewIfNeeded();
-    await scorri(page).evaluate(el => el.scrollBy({left: -288}));   // circa un giorno indietro
+    // due giorni indietro: con lo schermo largo e a tarda sera un giorno solo può lasciare al centro ancora "oggi"
+    await scorri(page).evaluate(el => el.scrollBy({left: -576}));
     await expect(box.locator(".oo-giorno .oo-tipo")).toHaveText("Registrato");
-    await expect(box.locator('[data-oo-giorno="-1"]')).toHaveClass(/on/);
+    const g = await box.locator("[data-oo-giorno]").evaluateAll(bs => bs.filter(b => b.classList.contains("on")).map(b => +b.dataset.ooGiorno));
+    expect(g.every(x => x < 0), "nessun giorno futuro o di oggi evidenziato").toBe(true);
     await senzaScrollLaterale(page);
   });
 });

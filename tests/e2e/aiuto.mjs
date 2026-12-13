@@ -83,7 +83,28 @@ export async function apri(page, hash = "#spot", opz = {}){
 
 /* la pagina non deve mai scorrere di lato */
 export async function senzaScrollLaterale(page){
-  const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-  expect(sw, `la pagina è larga ${sw}px su uno schermo di ${cw}px`).toBeLessThanOrEqual(cw + 1);
+  const [sw, cw, colpevoli] = await page.evaluate(() => {
+    const cw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
+    if(sw <= cw + 1) return [sw, cw, []];   // caso normale: nessuna ricerca (veloce)
+    // gli elementi che escono a destra (escluse le strisce che scorrono da sole): servono per capire chi allarga la pagina
+    const nome = e => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+    const tagliato = new Map();
+    const dentroStriscia = e => {
+      for(let p = e.parentElement; p && p !== document.body; p = p.parentElement){
+        if(!tagliato.has(p)){ const o = getComputedStyle(p).overflowX; tagliato.set(p, o !== "visible"); }
+        if(tagliato.get(p)) return true;
+      }
+      return false;
+    };
+    const fuori = [];
+    for(const e of document.body.querySelectorAll("*")){
+      const r = e.getBoundingClientRect();
+      if(r.right <= cw + 1 || !r.width || dentroStriscia(e)) continue;
+      fuori.push(`${nome(e)} (fino a ${Math.round(r.right)}px)`);
+      if(fuori.length >= 6) break;
+    }
+    return [sw, cw, fuori];
+  });
+  expect(sw, `la pagina è larga ${sw}px su uno schermo di ${cw}px · escono: ${colpevoli.join(", ") || "nessun elemento visibile"}`).toBeLessThanOrEqual(cw + 1);
 }
 export const isDesktop = (testInfo) => testInfo.project.name === "desktop";

@@ -193,7 +193,7 @@ async function main(){
         })),
         // neve misurata dalle stazioni vicine (Δ 24h = neve nuova delle ultime 24 ore)
         stations: stationsFor(s).map(st => ({id: st.id, name: st.name, elev: st.elev, km: st.km, hs: st.hs, d24: st.d24, d48: st.d48, d72: st.d72, date: st.date})),
-        avalanche: av ? {level: av.level, exact: av.exact} : null,
+        avalanche: av ? {level: av.level, levelZona: av.levelZona, exact: av.exact} : null,
         // neve prevista alle tre quote (per calibrare in futuro anche per quota)
         quote: state.quote && state.quote[s.id] ? Object.fromEntries(Object.entries(state.quote[s.id].lv).map(([k, L]) => [k, {elev: L.elev, d: L.d}])) : null
       };

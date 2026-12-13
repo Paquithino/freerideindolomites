@@ -547,5 +547,22 @@ export default {
   "Tutti gli spot della zona": "All spots in the area",
   "Nessun bollettino valanghe attivo in questo momento: i servizi valanghe di solito iniziano a pubblicarli a dicembre.": "No active avalanche bulletin right now: the avalanche services usually start publishing them in December.",
   "Ingegnere informatico": "Software engineer",
-  "Lingua": "Language"
+  "Lingua": "Language",
+
+  /* ---------- valanghe alle quote dello spot ---------- */
+  "grado": "level",
+  "Alle quote di questo spot": "At this spot's altitudes",
+  "Bollettino della zona": "Bulletin for the area",
+  "Il bollettino dà un grado più alto nel pomeriggio: il pericolo sale durante la giornata.": "The bulletin gives a higher level in the afternoon: the danger rises during the day.",
+  "Il bollettino indica le quote rispetto al limite del bosco, non in metri: qui il grado più alto è applicato a tutte le quote dello spot.": "The bulletin gives altitudes relative to the treeline, not in metres: here the highest level is applied to all of the spot's altitudes.",
+  "Problemi valanghivi alle quote dello spot": "Avalanche problems at the spot's altitudes",
+  "riguarda": "affects",
+  "dipende dal limite del bosco": "depends on the treeline",
+  "tutte le esposizioni": "all aspects",
+  "Il bollettino non segnala problemi valanghivi specifici alle quote di questo spot.": "The bulletin reports no specific avalanche problem at this spot's altitudes.",
+  "Segnalati dal bollettino ma fuori dalle quote dello spot ({da} – {a}):": "Reported by the bulletin but outside the spot's altitudes ({da} – {a}):",
+  "Tendenza indicata dal bollettino": "Tendency given by the bulletin",
+  "Lettura automatica del bollettino ufficiale: quote ed esposizioni sono quelle scritte dal servizio valanghe, confrontate con le quote dello spot. Nessun dato è stimato.": "Automatic reading of the official bulletin: altitudes and aspects are those written by the avalanche service, compared with the spot's altitudes. No data is estimated.",
+  "⚠️ Bollettino: {p}": "⚠️ Bulletin: {p}",
+  "↗ Il pericolo sale nel pomeriggio (bollettino).": "↗ Danger rises in the afternoon (bulletin)."
 };
