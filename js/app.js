@@ -12,6 +12,7 @@ import { camsHTML } from "./webcam.js";
 import { leggiPercorso, daHash, metaPer, coverHTML, percorsoSpot, percorsoArea, slugDaArea, AREE, SITO_NOME, GRUPPI_SPOT, gruppoHTML, tabellaHTML, href, nomeArea } from "./pagine.js";
 import { t, lingua, inglese, loc, num, url as u, percorsoLogico, traduciDOM, traduciLink } from "./i18n.js";
 import { badgeLingua, avviaBadgeLingua } from "./badge-lingua.js";
+import { montaRadar } from "./radar-vista.js";
 import { loadStations, bestStation } from "./stazioni.js";
 import { loadModels, demoModels, ensembleFor, agreement, regionRegime, regimeLabel, flowEffect, correctHourly, dayRegime } from "./modelli.js";
 import { MODELS, LAVORI_IN_CORSO } from "./config.js";
@@ -354,7 +355,10 @@ function calNote(spotId){
     + ` <a href="${href("guida/")}#calibrazione">${t("Come funziona")}</a>`;
 }
 
-const linkAnimazione = s => `<a class="pc-lnk" href="${href("precipitazioni/")}?spot=${s.id}"><span class="pc-lnk-i" aria-hidden="true"></span><span><b>${t("Guarda l'animazione delle precipitazioni")}</b><small>${t("Neve e pioggia ora per ora sulla mappa, centrata su {spot}", {spot: esc(s.name.split(" · ")[0])})}</small></span><i aria-hidden="true">→</i></a>`;
+/* radar + previsione sulla stessa carta, dentro la pagina (si monta quando arriva vicino allo schermo) */
+const cartaRadar = s => `<div class="rd-slot" data-rd-spot="${s ? s.id : ""}" aria-busy="true"></div>
+  <p class="small rd-tutta"><a href="${href("precipitazioni/")}${s ? "?spot=" + s.id : ""}">${t("Apri la carta a tutta pagina →")}</a></p>`;
+const linkAnimazione = s => tabellaHTML("o-radar", t("Neve e pioggia · radar e previsione"), cartaRadar(s), "largo");
 /* indice delle 5 sezioni (sul computer resta fisso a sinistra mentre scorri) */
 const indiceSpot = parti => `<div class="sp-lay"><nav class="sp-ind" aria-label="${t("Sezioni della pagina")}"><p>${t("In questa pagina")}</p>${GRUPPI_SPOT.map((g, i) => parti[i] ? `<button type="button" data-goto="${g.id}" class="${i === 0 ? "on" : ""}"><span>${i + 1}</span>${esc(t(g.nome))}</button>` : "").join("")}</nav>`;
 /* l'indice segue lo scorrimento della pagina */
@@ -536,6 +540,18 @@ function route(){
   document.querySelectorAll("[data-tab]").forEach(a => { const on = a.dataset.tab === meta.tab; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   impostaMeta(meta, r);
   renderMenu();
+  montaCarte();
+}
+/* carte radar + previsione: si montano quando arrivano vicino allo schermo; quando la pagina si ridisegna
+   (es. cambio unità del vento) si rimette la stessa carta, senza perdere zoom e momento scelto */
+const carte = new Map();
+function montaCarte(){
+  document.querySelectorAll(".rd-slot:not([data-montata])").forEach(el => {
+    const k = el.dataset.rdSpot || "", vecchia = carte.get(k);
+    if(vecchia && !vecchia.isConnected){ el.replaceWith(vecchia); return; }
+    el.dataset.montata = "1"; el.removeAttribute("aria-busy"); carte.set(k, el);
+    montaRadar(el, {spot: k || null, pigro: true});
+  });
 }
 const rerender = () => { document.body.classList.toggle("semplice", semplice()); renderBanner(); route(); };
 

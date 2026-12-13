@@ -590,5 +590,20 @@ export default {
   "ultime {n} immagini, una ogni 5 minuti": "last {n} images, one every 5 minutes",
   "radar del Monte Macaion e radar svizzeri, open data CC0 della Provincia autonoma di Bolzano": "Monte Macaion radar and Swiss radars, CC0 open data from the Autonomous Province of Bolzano",
   "aggiornata alle {ora}": "updated at {ora}",
-  "Carico radar e previsione…": "Loading radar and forecast…"
+  "Carico radar e previsione…": "Loading radar and forecast…",
+  "Apri la carta a tutta pagina →": "Open the map full screen →",
+  "Neve e pioggia · radar e previsione": "Snow & rain · radar and forecast",
+  "🌨 Neve e pioggia · radar e previsione": "🌨 Snow & rain · radar and forecast",
+  "Cosa cade adesso sulle Dolomiti (radar, ultimi 75 minuti) e cosa arriva nelle prossime ore, sulla stessa carta.": "What is falling on the Dolomites right now (radar, last 75 minutes) and what is coming in the next hours, on the same map.",
+  "Immagine prima": "Previous image",
+  "Immagine dopo": "Next image",
+  "Momento mostrato": "Time shown",
+  "Velocità": "Speed",
+  "Lenta": "Slow",
+  "Normale": "Normal",
+  "Veloce": "Fast",
+  "Mostra limite neve": "Show snow line",
+  "Dissolvenza": "Crossfade",
+  "Tastiera: ← → un'immagine, spazio avvia o ferma. Sulla carta: trascina, pizzica o doppio clic per lo zoom.": "Keyboard: ← → one image, space plays or stops. On the map: drag, pinch or double-click to zoom.",
+  "Carta di radar e previsione: trascina per spostarti, pizzica o usa + e − per lo zoom": "Radar and forecast map: drag to move, pinch or use + and − to zoom"
 };

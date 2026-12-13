@@ -40,24 +40,7 @@
     <h1>Neve e pioggia: radar e previsione</h1>
     <p>Cosa cade adesso sulle Dolomiti (radar, ultimi 75 minuti) e cosa arriva nelle prossime ore (previsione), sulla stessa carta.</p>
   </div>
-  <div id="pcStato"></div>
-  <div class="pc-mappa" id="pcMappa" role="region" aria-label="Carta di radar e previsione: trascina per spostarti, pizzica o usa + e − per lo zoom"></div>
-  <div class="pc-ctrl pc-off" id="pcCtrl">
-    <div class="pc-tempo"><b id="pcOra" aria-live="polite">—</b><span id="pcTipo" class="pc-tipo"></span><button type="button" id="pcAdesso" class="pc-adesso" hidden>Adesso</button></div>
-    <div class="pc-barra">
-      <button type="button" id="pcPrima" class="pc-b" aria-label="Immagine prima">◀</button>
-      <button type="button" id="pcPlay" class="pc-b pc-play" aria-label="Avvia l'animazione" aria-pressed="false">▶</button>
-      <button type="button" id="pcDopo" class="pc-b" aria-label="Immagine dopo">▶</button>
-      <input type="range" id="pcSlider" min="0" max="0" step="1" value="0" aria-label="Momento mostrato">
-    </div>
-    <div class="pc-opz">
-      <span class="seg2 pc-vel" role="group" aria-label="Velocità"><button type="button" data-vel="lenta">Lenta</button><button type="button" data-vel="normale">Normale</button><button type="button" data-vel="veloce">Veloce</button></span>
-      <label class="pc-chk"><input type="checkbox" id="pcLimite" checked> Mostra limite neve</label>
-      <label class="pc-chk"><input type="checkbox" id="pcDiss" checked> Dissolvenza</label>
-    </div>
-    <p class="small pc-tasti">Tastiera: ← → un'immagine, spazio avvia o ferma. Sulla carta: trascina, pizzica o doppio clic per lo zoom.</p>
-  </div>
-  <p class="small" id="pcInfo">Radar: Provincia autonoma di Bolzano – Alto Adige e MeteoSvizzera (open data CC0). Previsione: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
+  <div id="rdRoot" class="rd-root"></div>
   <div class="sec"><h2 class="sh">Come leggere la carta</h2>
     <p class="note"><b>Prima il radar, poi la previsione.</b> Le prime immagini (etichetta azzurra "Radar · misurato") sono quelle del radar: una ogni 5 minuti, gli ultimi 75 minuti, cioè quello che sta cadendo davvero. Dopo l'ultima immagine radar la carta continua con la previsione del modello, ora per ora (etichetta gialla "Previsto").</p>
     <p class="note"><b>I colori sono gli stessi</b> per radar e previsione: intensità in millimetri d'acqua all'ora, dall'azzurro (0,1 mm/h, neve o pioggia debole) al verde, giallo, rosso e viola per le precipitazioni forti. Il radar non distingue neve e pioggia: nelle ore di previsione la linea bianca tratteggiata è il <b>limite della neve</b> calcolato dal modello.</p>

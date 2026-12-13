@@ -116,7 +116,19 @@ test.describe("Neve e pioggia: radar e previsione", () => {
   test("aperta dalla pagina dello spot: centrata sullo spot, con il popup", async ({page, errori}, info) => {
     const r = radarFinto();
     await apri(page, "#spot-marmolada", {modo: "completa", precipitazioni: datiFinti(), esterni: r.esterni});
-    const link = page.locator(".s-prev a.pc-lnk");
+    // la carta è già dentro la pagina dello spot, centrata su di lui
+    const dentro = page.locator(".o-radar .rd-slot");
+    await dentro.scrollIntoViewIfNeeded();
+    await expect(dentro.locator(".pc-mappa")).toHaveAttribute("data-pronta", "1");
+    await expect(dentro.locator('[data-pcspot="marmolada"]')).toHaveClass(/on/);
+    await expect(dentro.locator(".pc-tipo")).toHaveText("Adesso · radar");
+    await dentro.locator("[data-pc=dopo]").click();
+    await expect(dentro.locator(".pc-mappa")).toHaveAttribute("data-tipo", "prev");
+    // cambiare l'unità del vento ridisegna la pagina: la carta resta com'era (stesso momento)
+    await page.locator('.o-plan [data-vu="kn"]').first().click();
+    await expect(dentro.locator(".pc-mappa")).toHaveAttribute("data-tipo", "prev");
+    // e si può aprire a tutta pagina
+    const link = page.locator(".o-radar .rd-tutta a");
     await expect(link).toHaveAttribute("href", "precipitazioni/?spot=marmolada");
     await link.click();
     await expect(page).toHaveURL(/\/precipitazioni\/\?spot=marmolada$/);
@@ -135,6 +147,20 @@ test.describe("Neve e pioggia: radar e previsione", () => {
     await page.locator("#pcDopo").click();
     await expect(pop).toContainText(/mm\/h · (neve|mista|pioggia)|Niente precipitazioni previste/);
     if(FOTO) await page.screenshot({path: `${FOTO}/${info.project.name}-rd-spot.png`});
+  });
+
+  test("sezione Previsione: la carta radar e previsione è nella pagina, sopra la previsione giorno per giorno", async ({page, errori}, info) => {
+    const r = radarFinto();
+    await apri(page, "#previsione", {modo: "completa", precipitazioni: datiFinti(), esterni: r.esterni});
+    const sez = page.locator("#v-pianifica .rd-sez");
+    await expect(sez.locator("h2")).toContainText("Neve e pioggia · radar e previsione");
+    await expect(sez.locator(".pc-mappa")).toHaveAttribute("data-pronta", "1");
+    await expect(sez.locator(".pc-tipo")).toHaveText("Adesso · radar");
+    // prima della tabella dei giorni
+    const prima = await page.evaluate(() => { const a = document.querySelector("#v-pianifica .rd-sez"), b = document.querySelector("#planTable"); return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    expect(prima).toBe(true);
+    if(FOTO) await page.screenshot({path: `${FOTO}/${info.project.name}-rd-previsione.png`, fullPage: false});
+    await senzaScrollLaterale(page);
   });
 
   test("zoom con i pulsanti e trascinamento con il dito", async ({page, errori}) => {

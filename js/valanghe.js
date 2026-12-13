@@ -23,6 +23,24 @@ export function avDates(){
   // il bollettino per domani esce verso le 17
   return hour >= 17 ? [addDaysISO(today, 1), today] : [today, addDaysISO(today, -1)];
 }
+/* AINEVA (Veneto IT-34, Friuli IT-36): bollettino ufficiale nella lingua scelta, dal sito AINEVA (open data CAAML v6).
+   Il bollettino EAWS aggregato (static.avalanche.report/eaws_bulletins) è spesso solo in inglese: lo si usa solo come riserva. */
+export const AINEVA_JSON = (p, lg) => `https://bollettini.aineva.it/albina_files/latest/${p}_${lg}_CAAMLv6.json`;
+const ancoraValido = (bs, adesso = Date.now()) => bs.some(b => b.validTime && Date.parse(b.validTime.endTime) > adesso - 6 * 3600e3);
+const giornoDi = bs => { const e = bs.map(b => b.validTime && b.validTime.endTime).filter(Boolean).sort().pop(); return e ? new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date(Date.parse(e) - 60e3)) : null; };
+async function daAineva(p, lg){
+  try{
+    const r = await fetch(AINEVA_JSON(p, lg), {cache: "no-cache"});
+    state.avReached = true;
+    if(!r.ok) return null;
+    const j = await r.json();
+    const bs = j && Array.isArray(j.bulletins) ? j.bulletins : [];
+    if(!bs.length || !ancoraValido(bs)) return null;
+    state.avDate[p] = giornoDi(bs) || state.avDate[p];
+    return bs.map(b => ({...b, lang: b.lang || lg}));
+  }catch(e){ return null; }
+}
+
 export async function fetchProvider(p){
   if(WORKER_URL){
     try{
@@ -30,6 +48,10 @@ export async function fetchProvider(p){
       if(r.ok){ const j = await r.json(); if(j && j.bulletins && j.bulletins.length){ state.avDate[p] = j.date; return j.bulletins; } }
     }catch(e){}
     return null;
+  }
+  if(p === "IT-34" || p === "IT-36"){
+    const a = await daAineva(p, inglese() ? "en" : "it");
+    if(a) return a;
   }
   for(const d of avDates()){
     // per Alto Adige e Trentino il bollettino Euregio esiste in italiano e in inglese
@@ -63,6 +85,10 @@ export async function loadAvalanche(){
 export async function bollettiniInInglese(){
   if(!inglese()) return false;
   let cambiati = false;
+  await Promise.all(PROVIDERS.filter(p => (p === "IT-34" || p === "IT-36") && state.av[p]).map(async p => {
+    const a = await daAineva(p, "en");
+    if(a){ state.av[p] = a; cambiati = true; }
+  }));
   await Promise.all(PROVIDERS.filter(p => p.startsWith("IT-32") && state.avDate[p]).map(async p => {
     const d = state.avDate[p];
     try{
