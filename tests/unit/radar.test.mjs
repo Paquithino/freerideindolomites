@@ -41,6 +41,11 @@ test("fotogrammi: ordine del servizio (index), ore da Last-Modified se coerenti"
   assert.match(f[14].url, /fileN2_d_10\.png\?v=/);
   assert.equal(f[14].ora, t0 + 14 * 300e3);
 });
+test("fotogrammi: l'ora del file (salvato qualche minuto dopo) torna all'orario dell'immagine", async () => {
+  const t0 = Date.UTC(2026, 11, 13, 22, 0);
+  const f = await caricaRadar({fetchFn: finto(i => t0 + i * 300e3 + 163e3)});    // 22:02:43 → 22:00
+  assert.equal(f[0].ora, t0);
+});
 test("fotogrammi: ore mancanti o non in ordine → nessuna ora (mai un'ora sbagliata)", async () => {
   assert.ok((await caricaRadar({fetchFn: finto(null)})).every(f => f.ora === null));
   const t0 = Date.UTC(2026, 11, 13, 22, 0);

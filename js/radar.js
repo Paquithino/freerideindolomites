@@ -64,7 +64,8 @@ export async function caricaRadar({fetchFn = fetch, adesso = Date.now(), attesa 
     try{
       const h = await conLimite(fetchFn(f.url, {method: "HEAD", cache: "no-cache"}), 4000);
       const lm = h.ok && h.headers.get("last-modified");
-      if(lm && !isNaN(Date.parse(lm))) f.ora = Date.parse(lm);
+      // il file viene salvato 2-3 minuti dopo l'orario scritto nell'immagine (es. 23:02 per l'immagine delle 23:00): si arrotonda ai 5 minuti
+      if(lm && !isNaN(Date.parse(lm))) f.ora = Math.floor(Date.parse(lm) / 300e3) * 300e3;
     }catch(e){}
   }));
   // le ore devono essere in ordine e a ~5 minuti: altrimenti non le usiamo (meglio nessuna ora che un'ora sbagliata)
