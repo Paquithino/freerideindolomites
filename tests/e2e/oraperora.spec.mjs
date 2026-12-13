@@ -35,7 +35,9 @@ test.describe("Ora per ora: 14 giorni indietro + previsione", () => {
     await expect(box.locator("[data-oo-adesso]")).toBeVisible();
     await box.locator('[data-oo-giorno="-14"]').click();
     const indietro = box.locator('[data-oo-sposta="-1"]');
-    await expect(indietro).toBeDisabled();          // -14 giorni: oltre non si va
+    // -14 giorni a mezzogiorno: a seconda dell'ora e dello schermo resta ancora qualche ora prima; si arriva all'inizio e lì la freccia si ferma
+    for(let i = 0; i < 3 && await indietro.isEnabled(); i++) await indietro.click();
+    await expect(indietro).toBeDisabled();          // oltre -14 giorni non si va
     expect(await scorri(page).evaluate(el => el.scrollLeft)).toBeLessThanOrEqual(2);
     if(FOTO) await box.screenshot({path: `${FOTO}/${info.project.name}-oo-14g.png`});
     // avanti di un giorno e ritorno ad adesso

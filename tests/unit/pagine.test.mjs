@@ -83,7 +83,7 @@ test("generatore: una pagina per ogni indirizzo, più guida, 404, sitemap e robo
   assert.match(ct, /Tutti i diritti riservati/);
   assert.match(sm, /<loc>https:\/\/www\.esempio\.it\/precipitazioni\/<\/loc>/);
   const pc = await leggi("precipitazioni/index.html");
-  assert.match(pc, /<title>Animazione precipitazioni e neve Dolomiti – ora per ora \| FreeRide in Dolomites<\/title>/);
+  assert.match(pc, /<title>Radar meteo e previsione neve Dolomiti – adesso e ora per ora \| FreeRide in Dolomites<\/title>/);
   assert.match(pc, /<link rel="canonical" href="https:\/\/www\.esempio\.it\/precipitazioni\/"/);
   assert.doesNotMatch(pc, /"\.\.\/(assets|js|css)\//);
   assert.match(sm, /<loc>https:\/\/www\.esempio\.it\/spot\/cortina\/<\/loc>/);

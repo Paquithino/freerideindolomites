@@ -1,30 +1,32 @@
-<!--title: Snow and rain animation, Dolomites – hour by hour | FreeRide in Dolomites-->
-<!--description: Animated map of snow and rain over the Dolomites and Friuli, hour by hour up to 72 hours ahead, with the snow line. ICON-2I high-resolution model.-->
+<!--title: Weather radar and snow forecast, Dolomites – now and hour by hour | FreeRide in Dolomites-->
+<!--description: Dolomites weather radar (last 75 minutes, Monte Macaion radar) and hour-by-hour precipitation forecast with the snow line, on the same map. For freeriders and ski tourers.-->
 <main class="wrap pc" id="contenuto">
   <div class="pc-testa">
-    <h1>Precipitation animation</h1>
-    <p>Where it snows and where it rains over the Dolomites and Friuli, hour by hour, up to 72 hours ahead.</p>
+    <h1>Snow & rain: radar and forecast</h1>
+    <p>What is falling on the Dolomites right now (radar, last 75 minutes) and what is coming in the next hours (forecast), on the same map.</p>
   </div>
   <div id="pcStato"></div>
-  <div class="pc-mappa" id="pcMappa" role="region" aria-label="Precipitation map: drag to move, pinch or use + and − to zoom"></div>
+  <div class="pc-mappa" id="pcMappa" role="region" aria-label="Radar and forecast map: drag to move, pinch or use + and − to zoom"></div>
   <div class="pc-ctrl pc-off" id="pcCtrl">
     <div class="pc-tempo"><b id="pcOra" aria-live="polite">—</b><span id="pcTipo" class="pc-tipo"></span><button type="button" id="pcAdesso" class="pc-adesso" hidden>Now</button></div>
     <div class="pc-barra">
-      <button type="button" id="pcPrima" class="pc-b" aria-label="Previous hour">◀</button>
+      <button type="button" id="pcPrima" class="pc-b" aria-label="Previous image">◀</button>
       <button type="button" id="pcPlay" class="pc-b pc-play" aria-label="Play the animation" aria-pressed="false">▶</button>
-      <button type="button" id="pcDopo" class="pc-b" aria-label="Next hour">▶</button>
-      <input type="range" id="pcSlider" min="0" max="0" step="1" value="0" aria-label="Animation hour">
+      <button type="button" id="pcDopo" class="pc-b" aria-label="Next image">▶</button>
+      <input type="range" id="pcSlider" min="0" max="0" step="1" value="0" aria-label="Time shown">
     </div>
     <div class="pc-opz">
       <span class="seg2 pc-vel" role="group" aria-label="Speed"><button type="button" data-vel="lenta">Slow</button><button type="button" data-vel="normale">Normal</button><button type="button" data-vel="veloce">Fast</button></span>
       <label class="pc-chk"><input type="checkbox" id="pcLimite" checked> Show snow line</label>
       <label class="pc-chk"><input type="checkbox" id="pcDiss" checked> Crossfade</label>
     </div>
-    <p class="small pc-tasti">Keyboard: ← → one hour, space plays or stops.</p>
+    <p class="small pc-tasti">Keyboard: ← → one image, space plays or stops. On the map: drag, pinch or double-click to zoom.</p>
   </div>
-  <p class="small" id="pcInfo">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
+  <p class="small" id="pcInfo">Radar: Autonomous Province of Bolzano – South Tyrol and MeteoSwiss (open data CC0). Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
   <div class="sec"><h2 class="sh">How to read the map</h2>
-    <p class="note"><b>Blue and purple = snow</b>, <b>pink = snow mixed with rain</b>, <b>green, yellow and red = rain</b>; the more intense the colour, the heavier the precipitation (mm of water per hour). The dashed white line is the <b>snow line</b>: on one side it snows, on the other it rains.</p>
-    <p class="note">The map uses the <b>ICON-2I</b> high-resolution model by ItaliaMeteo-ARPAE (fallbacks: ICON-D2 and ECMWF) on a grid of about 10 km, then smoothed: individual valleys aren't visible and local phenomena may be missed. For a spot, open its page: there you'll find the FreeRide forecast with several models and snow by altitude.</p>
+    <p class="note"><b>Radar first, then the forecast.</b> The first images (light-blue label "Radar · measured") come from the weather radar: one every 5 minutes over the last 75 minutes, i.e. what is really falling. After the last radar image the map continues with the model forecast, hour by hour (yellow label "Forecast").</p>
+    <p class="note"><b>The colours are the same</b> for radar and forecast: intensity in millimetres of water per hour, from light blue (0.1 mm/h, light snow or rain) to green, yellow, red and purple for heavy precipitation. The radar can't tell snow from rain: in the forecast hours the dashed white line is the <b>snow line</b> computed by the model.</p>
+    <p class="note"><b>Radar</b>: Monte Macaion radar (Provinces of Bolzano and Trento) combined with the Swiss radars, CC0 open data from the Autonomous Province of Bolzano. It covers South Tyrol, Trentino and the Belluno Dolomites well; the grey area is out of radar range. The radar can see precipitation that doesn't reach the ground and miss some behind the mountains.</p>
+    <p class="note"><b>Forecast</b>: high-resolution <b>ICON-2I</b> model by ItaliaMeteo-ARPAE (fallbacks: ICON-D2 and ECMWF) on a grid of about 10 km, smoothed, only inside the dashed box. For a spot, open its page: there you'll find the FreeRide forecast with several models and snow by altitude.</p>
   </div>
 </main>

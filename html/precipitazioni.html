@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Animazione precipitazioni e neve Dolomiti – ora per ora | FreeRide in Dolomites</title>
-<meta name="description" content="Mappa animata ora per ora delle precipitazioni su Dolomiti e Friuli: dove nevica e dove piove, limite della neve, prossime 72 ore dal modello ICON-2I. Per freerider e scialpinisti.">
+<title>Radar meteo e previsione neve Dolomiti – adesso e ora per ora | FreeRide in Dolomites</title>
+<meta name="description" content="Radar meteo delle Dolomiti (ultimi 75 minuti, radar del Monte Macaion) e previsione ora per ora delle precipitazioni con il limite della neve, sulla stessa carta. Per freerider e scialpinisti.">
 <link rel="canonical" href="https://paquithino.github.io/freerideindolomites/precipitazioni/" data-radice="https://paquithino.github.io/freerideindolomites/">
 <link rel="alternate" hreflang="it" href="https://paquithino.github.io/freerideindolomites/precipitazioni/" data-radice="https://paquithino.github.io/freerideindolomites/">
 <link rel="alternate" hreflang="en" href="https://paquithino.github.io/freerideindolomites/en/precipitation/" data-radice="https://paquithino.github.io/freerideindolomites/">
 <link rel="alternate" hreflang="x-default" href="https://paquithino.github.io/freerideindolomites/precipitazioni/" data-radice="https://paquithino.github.io/freerideindolomites/">
-<meta property="og:title" content="Animazione precipitazioni e neve Dolomiti – ora per ora">
+<meta property="og:title" content="Radar meteo e previsione neve Dolomiti">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://paquithino.github.io/freerideindolomites/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,30 +37,32 @@
 </header>
 <main class="wrap pc" id="contenuto">
   <div class="pc-testa">
-    <h1>Animazione precipitazioni</h1>
-    <p>Dove nevica e dove piove su Dolomiti e Friuli, ora per ora, fino a 72 ore avanti.</p>
+    <h1>Neve e pioggia: radar e previsione</h1>
+    <p>Cosa cade adesso sulle Dolomiti (radar, ultimi 75 minuti) e cosa arriva nelle prossime ore (previsione), sulla stessa carta.</p>
   </div>
   <div id="pcStato"></div>
-  <div class="pc-mappa" id="pcMappa" role="region" aria-label="Mappa delle precipitazioni: trascina per spostarti, pizzica o usa + e − per lo zoom"></div>
+  <div class="pc-mappa" id="pcMappa" role="region" aria-label="Carta di radar e previsione: trascina per spostarti, pizzica o usa + e − per lo zoom"></div>
   <div class="pc-ctrl pc-off" id="pcCtrl">
     <div class="pc-tempo"><b id="pcOra" aria-live="polite">—</b><span id="pcTipo" class="pc-tipo"></span><button type="button" id="pcAdesso" class="pc-adesso" hidden>Adesso</button></div>
     <div class="pc-barra">
-      <button type="button" id="pcPrima" class="pc-b" aria-label="Ora prima">◀</button>
+      <button type="button" id="pcPrima" class="pc-b" aria-label="Immagine prima">◀</button>
       <button type="button" id="pcPlay" class="pc-b pc-play" aria-label="Avvia l'animazione" aria-pressed="false">▶</button>
-      <button type="button" id="pcDopo" class="pc-b" aria-label="Ora dopo">▶</button>
-      <input type="range" id="pcSlider" min="0" max="0" step="1" value="0" aria-label="Ora dell'animazione">
+      <button type="button" id="pcDopo" class="pc-b" aria-label="Immagine dopo">▶</button>
+      <input type="range" id="pcSlider" min="0" max="0" step="1" value="0" aria-label="Momento mostrato">
     </div>
     <div class="pc-opz">
       <span class="seg2 pc-vel" role="group" aria-label="Velocità"><button type="button" data-vel="lenta">Lenta</button><button type="button" data-vel="normale">Normale</button><button type="button" data-vel="veloce">Veloce</button></span>
       <label class="pc-chk"><input type="checkbox" id="pcLimite" checked> Mostra limite neve</label>
       <label class="pc-chk"><input type="checkbox" id="pcDiss" checked> Dissolvenza</label>
     </div>
-    <p class="small pc-tasti">Tastiera: ← → un'ora, spazio avvia o ferma.</p>
+    <p class="small pc-tasti">Tastiera: ← → un'immagine, spazio avvia o ferma. Sulla carta: trascina, pizzica o doppio clic per lo zoom.</p>
   </div>
-  <p class="small" id="pcInfo">Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
-  <div class="sec"><h2 class="sh">Come leggere la mappa</h2>
-    <p class="note"><b>Blu e viola = neve</b>, <b>rosa = neve mista a pioggia</b>, <b>verde, giallo e rosso = pioggia</b>; più il colore è intenso più forte è la precipitazione (mm d'acqua all'ora). La linea bianca tratteggiata è il <b>limite della neve</b>: da una parte nevica, dall'altra piove.</p>
-    <p class="note">La mappa usa il modello ad alta risoluzione <b>ICON-2I</b> di ItaliaMeteo-ARPAE (riserve: ICON-D2 e ECMWF) su una griglia di circa 10 km, poi sfumata: le singole valli non si vedono e i fenomeni locali possono sfuggire. Per uno spot apri la sua pagina: lì trovi la Previsione FreeRide con più modelli e la neve per quota.</p>
+  <p class="small" id="pcInfo">Radar: Provincia autonoma di Bolzano – Alto Adige e MeteoSvizzera (open data CC0). Previsione: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
+  <div class="sec"><h2 class="sh">Come leggere la carta</h2>
+    <p class="note"><b>Prima il radar, poi la previsione.</b> Le prime immagini (etichetta azzurra "Radar · misurato") sono quelle del radar: una ogni 5 minuti, gli ultimi 75 minuti, cioè quello che sta cadendo davvero. Dopo l'ultima immagine radar la carta continua con la previsione del modello, ora per ora (etichetta gialla "Previsto").</p>
+    <p class="note"><b>I colori sono gli stessi</b> per radar e previsione: intensità in millimetri d'acqua all'ora, dall'azzurro (0,1 mm/h, neve o pioggia debole) al verde, giallo, rosso e viola per le precipitazioni forti. Il radar non distingue neve e pioggia: nelle ore di previsione la linea bianca tratteggiata è il <b>limite della neve</b> calcolato dal modello.</p>
+    <p class="note"><b>Radar</b>: radar del Monte Macaion (Provincia di Bolzano e Provincia di Trento) integrato con i radar svizzeri, open data CC0 della Provincia autonoma di Bolzano. Copre bene Alto Adige, Trentino e Dolomiti bellunesi; la zona grigia è fuori dalla portata del radar. Il radar può vedere precipitazioni che non arrivano a terra e, dietro le montagne, perderne alcune.</p>
+    <p class="note"><b>Previsione</b>: modello ad alta risoluzione <b>ICON-2I</b> di ItaliaMeteo-ARPAE (riserve: ICON-D2 e ECMWF) su una griglia di circa 10 km, sfumata, solo dentro il riquadro tratteggiato. Per uno spot apri la sua pagina: lì trovi la Previsione FreeRide con più modelli e la neve per quota.</p>
   </div>
 </main>
 <footer class="piede">

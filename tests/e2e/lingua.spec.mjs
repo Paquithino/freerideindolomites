@@ -73,7 +73,7 @@ test.describe("Versione inglese e badge lingua", () => {
     await senzaScrollLaterale(page);
   });
 
-  for(const [url, h, testo] of [["/en/guide/", "Guide", "Powder index"], ["/en/contact/", "Contact", "All rights reserved"], ["/en/precipitation/", "Precipitation animation", "How to read the map"]]){
+  for(const [url, h, testo] of [["/en/guide/", "Guide", "Powder index"], ["/en/contact/", "Contact", "All rights reserved"], ["/en/precipitation/", "Snow & rain: radar and forecast", "How to read the map"]]){
     test(`pagina a parte in inglese: ${url}`, async ({page, errori}, info) => {
       await apri(page, "", {pagina: true, url});
       await expect(page.locator("html")).toHaveAttribute("lang", "en");

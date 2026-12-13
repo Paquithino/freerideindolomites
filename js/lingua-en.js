@@ -564,5 +564,31 @@ export default {
   "Tendenza indicata dal bollettino": "Tendency given by the bulletin",
   "Lettura automatica del bollettino ufficiale: quote ed esposizioni sono quelle scritte dal servizio valanghe, confrontate con le quote dello spot. Nessun dato è stimato.": "Automatic reading of the official bulletin: altitudes and aspects are those written by the avalanche service, compared with the spot's altitudes. No data is estimated.",
   "⚠️ Bollettino: {p}": "⚠️ Bulletin: {p}",
-  "↗ Il pericolo sale nel pomeriggio (bollettino).": "↗ Danger rises in the afternoon (bulletin)."
+  "↗ Il pericolo sale nel pomeriggio (bollettino).": "↗ Danger rises in the afternoon (bulletin).",
+
+  /* ---------- radar + previsione ---------- */
+  "Vista iniziale": "Initial view",
+  "stessa scala per radar e previsione": "same scale for radar and forecast",
+  "limite neve (previsione)": "snow line (forecast)",
+  "Fuori dall'area della previsione": "Outside the forecast area",
+  "Niente precipitazioni previste": "No precipitation forecast",
+  "previsione del modello": "model forecast",
+  "Radar: il colore sotto il punto è la precipitazione misurata.": "Radar: the colour under the dot is the measured precipitation.",
+  "Ultima immagine radar": "Latest radar image",
+  "{n} minuti prima dell'ultima immagine": "{n} minutes before the latest image",
+  "Adesso · radar": "Now · radar",
+  "Radar · misurato": "Radar · measured",
+  "Adesso · modello": "Now · model",
+  "prossima ora": "next hour",
+  "La previsione è vecchia (scaricata {n} ore fa) e non copre più le prossime ore.": "The forecast is old (downloaded {n} hours ago) and no longer covers the next hours.",
+  "Previsione scaricata {n} ore fa: l'aggiornamento è in ritardo.": "Forecast downloaded {n} hours ago: the update is late.",
+  "Il radar non è raggiungibile in questo momento: vedi solo la previsione. Il radar ufficiale è sul sito della Provincia di Bolzano.": "The radar can't be reached right now: you only see the forecast. The official radar is on the Province of Bolzano website.",
+  "Radar e previsione non sono disponibili in questo momento. Riprova tra qualche minuto.": "Radar and forecast aren't available right now. Try again in a few minutes.",
+  "Radar: Provincia di Bolzano – MeteoSvizzera": "Radar: Province of Bolzano – MeteoSwiss",
+  "Radar": "Radar",
+  "ultima immagine delle {ora}": "latest image at {ora}",
+  "ultime {n} immagini, una ogni 5 minuti": "last {n} images, one every 5 minutes",
+  "radar del Monte Macaion e radar svizzeri, open data CC0 della Provincia autonoma di Bolzano": "Monte Macaion radar and Swiss radars, CC0 open data from the Autonomous Province of Bolzano",
+  "aggiornata alle {ora}": "updated at {ora}",
+  "Carico radar e previsione…": "Loading radar and forecast…"
 };
