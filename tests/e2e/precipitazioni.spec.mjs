@@ -163,6 +163,23 @@ test.describe("Neve e pioggia: radar e previsione", () => {
     await senzaScrollLaterale(page);
   });
 
+  test("popup dello spot: si chiude con la × anche mentre l'animazione va, e non copre i pulsanti dello zoom", async ({page, errori}) => {
+    await apriCarta(page, {url: "/precipitazioni/?spot=sella", ls: {fr_pc_vel: "veloce"}});
+    await pronta(page);
+    const pop = page.locator(".pc-pop");
+    await expect(pop).toBeVisible();
+    await page.locator("#pcPlay").click();
+    await expect.poll(async () => +(await page.locator("#pcSlider").inputValue()), {timeout: 4000}).toBeGreaterThan(15);   // già nelle ore di previsione
+    await expect(pop).toContainText(/mm\/h|Niente precipitazioni previste|Fuori dall'area/);
+    // la × non deve stare sotto i pulsanti dello zoom
+    const x = await pop.locator(".pc-popx").boundingBox(), z = await page.locator('[data-rdz="+"]').boundingBox();
+    expect(x.x + x.width).toBeLessThanOrEqual(z.x);
+    await pop.locator(".pc-popx").click();
+    await expect(pop).toBeHidden();
+    await expect(page.locator('[data-pcspot="sella"]')).not.toHaveClass(/on/);
+    await page.locator("#pcPlay").click();
+  });
+
   test("zoom con i pulsanti e trascinamento con il dito", async ({page, errori}) => {
     await apriCarta(page);
     await pronta(page);

@@ -1308,3 +1308,4 @@ html[lang="en"] .cover.cv-spot .pills{grid-auto-columns:auto}
 .rd-sez .lead{margin:0 0 10px}
 .rd-tutta{margin:8px 0 0;text-align:right}
 @media (max-width:699px){ .rd-slot .rd-vista{width:auto;margin-left:0;border-radius:12px;border:1px solid var(--line)} }
+.pc-pop[hidden]{display:none}

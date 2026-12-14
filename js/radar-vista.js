@@ -190,11 +190,12 @@ box.addEventListener("dblclick", e => { if(e.target.closest(".mp-no, .pc-pop")) 
 box.addEventListener("click", e => {
   const z = e.target.closest("[data-rdz]");
   if(z){ const {w, h} = misure(); if(z.dataset.rdz === "0") vistaIniziale(); else zoomA(z.dataset.rdz === "+" ? 1.5 : 1 / 1.5, w / 2, h / 2); return; }
-  if(e.target.closest("[data-pcchiudi]")){ S.scelto = null; disegnaSpot(); return; }
+  if(e.target.closest("[data-pcchiudi]")){ chiudiPopup(); return; }
   const m = e.target.closest("[data-pcspot]");
   if(m && !mosso){ S.scelto = S.scelto === m.dataset.pcspot ? null : m.dataset.pcspot; disegnaSpot(); }
 });
 if(typeof ResizeObserver !== "undefined") new ResizeObserver(() => applica()).observe(box);
+box.querySelector(".pc-pop").addEventListener("pointerup", e => { if(e.target.closest("[data-pcchiudi]")){ e.preventDefault(); chiudiPopup(); } });
 
 /* ---------- spot ---------- */
 const DOLOMITI = SPOTS.filter(s => { const [x, y] = pxDa(s.lat, s.lon); return x > 8 && y > 8 && x < L - 8 && y < L - 8; });
@@ -207,19 +208,28 @@ function disegnaSpot(){
 }
 function popup(){
   const el = box.querySelector(".pc-pop"), s = SPOTS.find(x => x.id === S.scelto), f = S.fr[S.k];
-  if(!s){ el.hidden = true; return; }
-  const [px, py] = pxDa(s.lat, s.lon), x = px * S.s + S.tx, y = py * S.s + S.ty, {w} = misure();
+  if(!s){ el.hidden = true; el.dataset.spot = ""; return; }
+  // lo scheletro (nome, link, ×) si crea solo quando cambia lo spot: durante l'animazione si aggiorna solo il valore,
+  // così il pulsante × resta lo stesso elemento e il tocco non va perso
+  if(el.dataset.spot !== s.id){
+    el.dataset.spot = s.id;
+    el.innerHTML = `<b>${esc(s.name)}</b><span class="pc-pop-v"></span><a href="${u(`spot/${s.id}/`)}">${tr("Apri lo spot →")}</a><button type="button" class="pc-popx" data-pcchiudi aria-label="${tr("Chiudi")}">×</button>`;
+  }
   let righe = "";
   if(f && f.tipo === "prev" && S.dati){
     const v = valoreIn(S.dati, f.k, s.lat, s.lon);
     righe = `<span class="pc-pv">${!v ? tr("Fuori dall'area della previsione") : v.mm < 0.1 ? tr("Niente precipitazioni previste") : `${v.mm.toLocaleString(loc(), {minimumFractionDigits: 1, maximumFractionDigits: 1})} mm/h · ${tr(tipoDa(v.neve))}`}</span>${v && v.quotaNeve != null ? `<span>${tr("Quota neve circa {q} m", {q: v.quotaNeve.toLocaleString(loc())})}</span>` : ""}<span class="small">${tr("previsione del modello")}</span>`;
   }else if(f) righe = `<span>${tr("Radar: il colore sotto il punto è la precipitazione misurata.")}</span>`;
+  const v = el.querySelector(".pc-pop-v");
+  if(v.innerHTML !== righe) v.innerHTML = righe;
   el.hidden = false;
-  el.innerHTML = `<b>${esc(s.name)}</b>${righe}<a href="${u(`spot/${s.id}/`)}">${tr("Apri lo spot →")}</a><button type="button" class="pc-popx" data-pcchiudi aria-label="${tr("Chiudi")}">×</button>`;
-  el.style.left = Math.max(8, Math.min(w - 228, x - 110)) + "px";
+  const [px, py] = pxDa(s.lat, s.lon), x = px * S.s + S.tx, y = py * S.s + S.ty, {w} = misure();
+  // mai sopra i pulsanti dello zoom (colonna a destra, 64 px)
+  el.style.left = Math.max(8, Math.min(w - 228 - 64, x - 110)) + "px";
   el.style.top = (y > 150 ? y - 12 : y + 22) + "px";
   el.classList.toggle("sotto", y <= 150);
 }
+function chiudiPopup(){ S.scelto = null; disegnaSpot(); }
 
 /* ---------- disegno della previsione nelle coordinate del radar ---------- */
 
