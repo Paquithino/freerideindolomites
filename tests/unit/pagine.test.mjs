@@ -65,6 +65,7 @@ test("copertina: un solo h1, pillole delle sezioni con quella attiva, spot con r
 const dir = await mkdtemp(join(tmpdir(), "pagine-"));
 await mkdir(join(dir, "html"), {recursive: true});
 await cp("index.html", join(dir, "index.html")); await cp("html/info.html", join(dir, "html/info.html")); await cp("html/precipitazioni.html", join(dir, "html/precipitazioni.html")); await cp("html/contatti.html", join(dir, "html/contatti.html"));
+await cp("html/privacy.html", join(dir, "html/privacy.html"));
 await cp("html/en", join(dir, "html/en"), {recursive: true});
 await mkdir(join(dir, "dati"));
 await promisify(execFile)(process.execPath, ["scripts/aggiorna-dati.mjs", "--demo"], {env: {...process.env, OUT_FILE: join(dir, "dati/ultimo.json"), ARCHIVIO_DIR: join(dir, "arch")}});
@@ -77,7 +78,7 @@ test("generatore: una pagina per ogni indirizzo, più guida, 404, sitemap e robo
   for(const r of tutteLeRotte()) assert.ok((await stat(join(dir, r.path, "index.html"))).isFile(), r.path);
   for(const f of ["guida/index.html", "precipitazioni/index.html", "contatti/index.html", "404.html", "sitemap.xml", "robots.txt"]) assert.ok((await stat(join(dir, f))).isFile(), f);
   const sm = await leggi("sitemap.xml");
-  assert.equal((sm.match(/<loc>/g) || []).length, (tutteLeRotte().length + 3) * 2, "ogni pagina in italiano e in inglese");
+  assert.equal((sm.match(/<loc>/g) || []).length, (tutteLeRotte().length + 4) * 2, "ogni pagina in italiano e in inglese (con la privacy)");
   const ct = await leggi("contatti/index.html");
   assert.match(ct, /"@type":"Person","name":"Francesco Fabbro"/);
   assert.match(ct, /Tutti i diritti riservati/);

@@ -66,7 +66,7 @@ test("badge lingua: due link alla stessa pagina, la lingua attuale evidenziata",
 });
 
 test("pagine inglesi a parte: create dallo script e senza testi italiani rimasti", () => {
-  for(const f of ["info", "contatti", "precipitazioni"]){
+  for(const f of ["info", "contatti", "precipitazioni", "privacy"]){
     const h = readFileSync(`html/en/${f}.html`, "utf8");
     assert.match(h, /^<!DOCTYPE html>/);
     assert.match(h, /<html lang="en">/);

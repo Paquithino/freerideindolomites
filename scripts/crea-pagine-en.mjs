@@ -12,7 +12,7 @@ import { impostaLingua, traduciHTML, url } from "../js/i18n.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RADICE = "https://paquithino.github.io/freerideindolomites/";
-const PAGINE = [["info", "guida/"], ["contatti", "contatti/"], ["precipitazioni", "precipitazioni/"]];
+const PAGINE = [["info", "guida/"], ["contatti", "contatti/"], ["precipitazioni", "precipitazioni/"], ["privacy", "privacy/"]];
 impostaLingua("en");
 const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 

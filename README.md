@@ -195,6 +195,15 @@ Nella testata c'è il badge **IT | EN**: porta alla stessa pagina nell'altra lin
 - **Google**: `scripts/genera-pagine.mjs` crea tutte le pagine nelle due lingue, con `hreflang` e sitemap con le alternative.
 - **Bollettini valanghe**: Alto Adige e Trentino in inglese (versione Euregio); Veneto e Friuli esistono solo in italiano e sono indicati come tali.
 
+## Privacy, cookie, Google Analytics e Search Console
+
+- **Font**: ospitati dal sito (`public/fonts/`), niente Google Fonts. Si scaricano una volta con `node scripts/scarica-font.mjs`.
+- **Google Analytics 4**: metti l'ID (es. `G-ABC123XYZ`) in `GA_ID` in `js/config.js`. Senza ID non c'è banner e nessuno script di Google.
+  Con l'ID compare il banner (Rifiuta / Accetta con la stessa evidenza, la × vale come rifiuto); Analytics si carica solo dopo "Accetta".
+  La scelta vale 6 mesi; "Preferenze cookie" nel piè di pagina la riapre. Codice in `js/consenso.js`.
+- **Search Console**: meglio la verifica del dominio con un record TXT nel DNS (OVH). In alternativa il codice del meta tag in `GOOGLE_VERIFICA` (`js/config.js`): `genera-pagine` lo aggiunge a tutte le pagine.
+- **Informativa**: `html/privacy.html` (italiano) e `html/en/parti/privacy.html` (inglese, poi `node scripts/crea-pagine-en.mjs`).
+
 ## Diritti
 
 © 2026 Francesco Fabbro. Tutti i diritti riservati. Il sito è stato ideato, progettato e realizzato da Francesco Fabbro, ingegnere informatico ([curriculum](https://paquithino.github.io)). Il codice è consultabile ma non riutilizzabile senza permesso scritto: vedi [LICENSE](LICENSE). I dati e le immagini di terzi restano dei rispettivi titolari.

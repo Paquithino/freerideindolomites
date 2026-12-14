@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SPOTS, FORECAST_DAYS, PROV_NAME } from "../js/config.js";
+import { SPOTS, FORECAST_DAYS, PROV_NAME, GOOGLE_VERIFICA } from "../js/config.js";
 import { state, unpackTimes, esc, r0 } from "../js/state.js";
 import { metrics, dailyPlan, bestDay, wmo, dayName, dayNum } from "../js/meteo.js";
 import { quoteHTML } from "../js/quote.js";
@@ -143,6 +143,8 @@ function testa(html, meta, percorso, extra = ""){
     // badge lingua già scritto (niente salto quando parte il JavaScript)
     .replace(/<span class="lang-slot" data-lingua-badge><\/span>/, `<span class="lang-slot" data-lingua-badge>${badgeLingua(percorso || "")}</span>`);
   if(!/og:description/.test(html)) html = html.replace("</head>", `<meta property="og:description" content="${attr(meta.description)}">\n</head>`);
+  // verifica di Google Search Console (solo se il codice è impostato in js/config.js)
+  if(GOOGLE_VERIFICA && !/google-site-verification/.test(html)) html = html.replace("</head>", `<meta name="google-site-verification" content="${attr(GOOGLE_VERIFICA)}">\n</head>`);
   // versioni nelle due lingue, per Google
   const alt = percorso == null ? "" : `<link rel="alternate" hreflang="it" href="${SITO}${url(percorso, "it")}" data-radice="${SITO}">
 <link rel="alternate" hreflang="en" href="${SITO}${url(percorso, "en")}" data-radice="${SITO}">
@@ -160,7 +162,7 @@ const VISTA = {home: "v-spot", lista: "v-spot", spot: "v-detail", previsione: "v
 const rotte = tutteLeRotte();
 const indirizzi = [];
 /* pagine a parte: [nome, percorso italiano, file sorgente italiano, file sorgente inglese, titolo] */
-const PAGINE = [["guida", "guida/", "info", "Guida"], ["precipitazioni", "precipitazioni/", "precipitazioni", "Animazione precipitazioni"], ["contatti", "contatti/", "contatti", "Contatti"]];
+const PAGINE = [["guida", "guida/", "info", "Guida"], ["precipitazioni", "precipitazioni/", "precipitazioni", "Animazione precipitazioni"], ["contatti", "contatti/", "contatti", "Contatti"], ["privacy", "privacy/", "privacy", "Privacy e cookie"]];
 
 for(const l of ["it", "en"]){
   impostaLingua(l);

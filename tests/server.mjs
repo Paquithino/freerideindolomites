@@ -17,9 +17,11 @@ createServer(async (req, res) => {
   else if(/^\/en\/guide\/?$/.test(p)) p = "/html/en/info.html";
   else if(/^\/en\/precipitation\/?$/.test(p)) p = "/html/en/precipitazioni.html";
   else if(/^\/en\/contact\/?$/.test(p)) p = "/html/en/contatti.html";
+  else if(/^\/en\/privacy\/?$/.test(p)) p = "/html/en/privacy.html";
   else if(/^\/guida\/?$/.test(p)) p = "/html/info.html";
   else if(/^\/precipitazioni\/?$/.test(p)) p = "/html/precipitazioni.html";
   else if(/^\/contatti\/?$/.test(p)) p = "/html/contatti.html";
+  else if(/^\/privacy\/?$/.test(p)) p = "/html/privacy.html";
   if(p.endsWith("/")) p += "index.html";
   p = normalize(p).replace(/^(\.\.[/\\])+/, "");
   for(const base of [ROOT, resolve(ROOT, "public")]){

@@ -19,8 +19,10 @@ const pagineInSviluppo = {
       else if(/^\/en\/guide\/?$/.test(p)) req.url = "/html/en/info.html";
       else if(/^\/en\/contact\/?$/.test(p)) req.url = "/html/en/contatti.html";
       else if(/^\/en\/precipitation\/?$/.test(p)) req.url = "/html/en/precipitazioni.html" + q;
+      else if(/^\/en\/privacy\/?$/.test(p)) req.url = "/html/en/privacy.html";
       else if(/^\/guida\/?$/.test(p)) req.url = "/html/info.html";
       else if(/^\/contatti\/?$/.test(p)) req.url = "/html/contatti.html";
+      else if(/^\/privacy\/?$/.test(p)) req.url = "/html/privacy.html";
       else if(/^\/precipitazioni\/?(\?|$)/.test(p)) req.url = "/html/precipitazioni.html" + ((req.url || "").includes("?") ? "?" + req.url.split("?")[1] : "");
       next();
     });
@@ -42,7 +44,9 @@ export default defineConfig({
         contatti: resolve(root, "html/contatti.html"),
         infoEn: resolve(root, "html/en/info.html"),
         precipitazioniEn: resolve(root, "html/en/precipitazioni.html"),
-        contattiEn: resolve(root, "html/en/contatti.html")
+        contattiEn: resolve(root, "html/en/contatti.html"),
+        privacy: resolve(root, "html/privacy.html"),
+        privacyEn: resolve(root, "html/en/privacy.html")
       }
     }
   }

@@ -13,6 +13,7 @@ import { leggiPercorso, daHash, metaPer, coverHTML, percorsoSpot, percorsoArea, 
 import { t, lingua, inglese, loc, num, url as u, percorsoLogico, traduciDOM, traduciLink } from "./i18n.js";
 import { badgeLingua, avviaBadgeLingua } from "./badge-lingua.js";
 import { montaRadar } from "./radar-vista.js";
+import { avviaConsenso } from "./consenso.js";
 import { loadStations, bestStation } from "./stazioni.js";
 import { loadModels, demoModels, ensembleFor, agreement, regionRegime, regimeLabel, flowEffect, correctHourly, dayRegime } from "./modelli.js";
 import { MODELS, LAVORI_IN_CORSO } from "./config.js";
@@ -580,7 +581,7 @@ function linkInterno(a, e){
   const L = percorsoLogico(dest.pathname.slice(BASE.length));
   if(L.lingua !== lingua()) return null;   // cambio lingua: pagina ricaricata
   const p = L.percorso;
-  if(/\.[a-z0-9]+$/i.test(p) || p.startsWith("guida") || p.startsWith("precipitazioni") || p.startsWith("contatti") || p.startsWith("html/")) return null;   // file e pagina guida: caricamento normale
+  if(/\.[a-z0-9]+$/i.test(p) || p.startsWith("guida") || p.startsWith("precipitazioni") || p.startsWith("contatti") || p.startsWith("privacy") || p.startsWith("html/")) return null;   // file e pagina guida: caricamento normale
   return {path: p + dest.search};
 }
 
@@ -687,6 +688,7 @@ const cached = LS.get("fr_wx_cache", null);
 // pagina inglese: testi fissi della pagina (menu, footer…) e link interni nella lingua giusta
 if(inglese()){ document.documentElement.lang = "en"; traduciDOM(document.body); traduciLink(document.body); }
 avviaBadgeLingua(rotta.path);
+avviaConsenso();
 if(cached && Date.now() - cached.t < 3 * 3600e3){ state.wx = cached.wx; state.updated = new Date(cached.t); Object.values(state.wx).forEach(d => d && correctHourly(d.hourly)); }
 route();
 loadAll();

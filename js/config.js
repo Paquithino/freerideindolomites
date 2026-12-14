@@ -9,6 +9,12 @@ export const LAVORI_IN_CORSO = true;
 /* URL del Cloudflare Worker (cartella /worker). Lascia "" per chiamare
    le fonti direttamente dal browser. Esempio: "https://freeride-api.tuonome.workers.dev" */
 export const WORKER_URL = "";
+/* Google Analytics 4: ID della proprietà (es. "G-ABC123XYZ"). Vuoto = nessuna statistica e nessun banner.
+   Le statistiche partono SOLO se il visitatore accetta (banner in basso; si cambia idea da "Preferenze cookie" nel piè di pagina). */
+export const GA_ID = "";
+/* Google Search Console: codice del meta tag di verifica (solo la parte content="…"). Vuoto = nessun meta tag
+   (in alternativa, meglio: verifica del dominio con un record TXT nel DNS di OVH). */
+export const GOOGLE_VERIFICA = "";
 
 /* Giorni di previsione (max 16 con Open-Meteo). Oltre il 5° giorno l'affidabilità cala. */
 export const FORECAST_DAYS = 10;

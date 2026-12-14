@@ -1,3 +1,4 @@
+import { avviaConsenso } from "./consenso.js";
 import { avviaBadgeLingua } from "./badge-lingua.js";
 /* Menu a scomparsa per le pagine senza l'app (la guida). */
 const m = document.getElementById("menu"), b = document.getElementById("menuBtn");
@@ -20,3 +21,5 @@ document.addEventListener("click", e => {
 
 /* badge lingua: la pagina dice qual è il suo percorso italiano (data-percorso sul body) */
 avviaBadgeLingua(document.body.dataset.percorso || "");
+
+avviaConsenso();

@@ -5,7 +5,9 @@ test.describe("Contatti, autore e diritti", () => {
   test("pagina contatti: autore, curriculum, GitHub e diritti riservati", async ({page, errori}, info) => {
     await apri(page, "", {pagina: true, url: "/contatti/"});
     await expect(page).toHaveTitle(/Contatti e diritti – Francesco Fabbro/);
-    await expect(page.locator("#contenuto")).toContainText("ideato, progettato e realizzato interamente da me");
+    await expect(page.locator(".ct-chi h2")).toHaveText("From a rider for the riders");
+    await expect(page.locator(".ct-chi")).toContainText("Ciao, sono Francesco Fabbro");
+    await expect(page.locator(".ct-lista")).toContainText("About me");
     await expect(page.locator(".ct-cv")).toContainText("Contattami per migliorare il sito");
     await expect(page.locator(".ct-cv")).toHaveAttribute("href", /^mailto:info@freerideindolomites\.com/);
     await expect(page.locator(".ct-lista")).toContainText("paquithino.github.io");
@@ -22,7 +24,9 @@ test.describe("Contatti, autore e diritti", () => {
       else await apri(page, url || "", {modo: "completa"});
       const f = page.locator("footer.piede");
       await f.scrollIntoViewIfNeeded();
-      await expect(f).toContainText("From a rider to the riders");
+      await expect(f).toContainText("From a rider for the riders");
+      await expect(f.locator('a[href="https://paquithino.github.io"]').first()).toHaveText("About me");
+      await expect(page.locator("header .brand-tag")).toHaveText("It’s time for riding");
       await expect(f).toContainText("© 2026 Francesco Fabbro – Tutti i diritti riservati");
       await expect(f).not.toContainText("ingegnere informatico");
       await expect(f).toContainText("Tutti i diritti riservati");

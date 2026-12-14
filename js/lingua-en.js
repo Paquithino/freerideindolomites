@@ -32,7 +32,7 @@ export default {
   "{n} spot": "{n} spots",
   "FreeRide in Dolomites, home": "FreeRide in Dolomites, home",
   "Contatti e informazioni": "Contact and information",
-  "Curriculum": "CV",
+  "About me": "About me",
   "Guida e fonti": "Guide & sources",
   "© 2026 Francesco Fabbro – Tutti i diritti riservati": "© 2026 Francesco Fabbro – All rights reserved",
   "Dati e immagini di terzi restano dei rispettivi titolari: meteo © Open-Meteo.com (CC BY 4.0) · bollettini valanghe AINEVA ed Euregio · stazioni Meteo Alto Adige, Meteotrentino e ARPAV · webcam © dei rispettivi gestori · mappe © OpenStreetMap e OpenTopoMap.":
@@ -630,5 +630,16 @@ export default {
   "adesso": "now",
   "Classi: sotto 5 °C/m debole (i grani si arrotondano, il manto si consolida); 5–10 medio-debole; 10–20 medio (cristalli sfaccettati); oltre 20 forte (brina di profondità). Serve che duri giorni, non ore.": "Classes: below 5 °C/m weak (grains round, the snowpack consolidates); 5–10 weak-to-moderate; 10–20 moderate (faceted crystals); above 20 strong (depth hoar). It has to last days, not hours.",
   "È una stima, non una misura: con cielo sereno di notte la superficie della neve è più fredda dell'aria e il gradiente vero è più alto; dove il manto è sottile (creste, dossi ventati) è più alto che dove la neve è profonda. Non sostituisce il bollettino né un test del manto sul posto.": "It's an estimate, not a measurement: on clear nights the snow surface is colder than the air and the real gradient is higher; where the snowpack is thin (ridges, wind-scoured rolls) it is higher than where the snow is deep. It doesn't replace the bulletin or a snowpack test on site.",
-  "Il calcolo usa le ore già caricate; tornando indietro nel grafico si aggiungono gli ultimi 14 giorni.": "The calculation uses the hours already loaded; scrolling back in the chart adds the last 14 days."
+  "Il calcolo usa le ore già caricate; tornando indietro nel grafico si aggiungono gli ultimi 14 giorni.": "The calculation uses the hours already loaded; scrolling back in the chart adds the last 14 days.",
+
+  /* ---------- privacy, cookie, statistiche ---------- */
+  "Privacy e cookie": "Privacy & cookies",
+  "Preferenze cookie": "Cookie preferences",
+  "Cookie e statistiche": "Cookies and statistics",
+  "Chiudi e rifiuta": "Close and decline",
+  "Statistiche anonime delle visite": "Anonymous visit statistics",
+  "Se accetti usiamo Google Analytics (cookie di Google) solo per contare le visite e capire quali pagine servono di più. Nessuna pubblicità, nessun altro cookie di tracciamento. Il sito funziona allo stesso modo anche se rifiuti.": "If you accept we use Google Analytics (Google cookies) only to count visits and see which pages are most useful. No ads, no other tracking cookies. The site works the same if you decline.",
+  "Informativa privacy e cookie": "Privacy and cookie notice",
+  "Rifiuta": "Decline",
+  "Accetta": "Accept"
 };
