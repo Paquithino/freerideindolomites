@@ -7,9 +7,14 @@
    - lo storico (oltre le ultime 72 ore) si scarica solo quando si comincia ad andare indietro
    ========================================================= */
 import { state, esc, r0, r1 } from "./state.js";
-import { t } from "./i18n.js";
+import { t, loc, inglese } from "./i18n.js";
+/* nomi delle classi del gradiente (chiavi a parte: "debole"/"forte" nel dizionario sono già usate per il vento) */
+const CLASSI_EN = {debole: "weak", basso: "weak-moderate", medio: "moderate", forte: "strong"};
+const nomeClasse = c => inglese() ? CLASSI_EN[c.k] : c.nome;
 import { ORA, GIORNI_STORICO, oraPiena, oreDaMeteo, daColonne, caricaStorico, percorsoSpot, romaLocale, giornoRoma, etichettaGiorno, aggiungiGiorni, msDaRoma } from "./storico.js";
 import { ventoIcona, inUnita, etichettaUnita, livello } from "./vento.js";
+import { analisi, classe } from "./gradiente.js";
+import { avForSpot } from "./valanghe.js";
 
 const memoria = {};   // per spot: {storico: Map|null, stato: "no"|"carico"|"ok"|"assente", centro: istante al centro}
 const mem = id => memoria[id] || (memoria[id] = {storico: null, stato: "no", centro: null, scelto: null});
@@ -22,6 +27,7 @@ const chip = n => t(n);
 /* contenitore: si riempie con avviaOraPerOra() dopo che la pagina è nel DOM */
 export function oraPerOraHTML(spot){
   return `<div class="oo" data-oo="${esc(spot.id)}">
+    <div class="oo-grad" aria-live="polite"></div>
     <div class="oo-bar">
       <button type="button" class="oo-fr" data-oo-sposta="-1" aria-label="${t("Giorno prima")}">◀</button>
       <div class="oo-giorno" aria-live="polite"><b>—</b><span class="oo-tipo"></span></div>
@@ -31,7 +37,7 @@ export function oraPerOraHTML(spot){
     <div class="oo-lettura" aria-live="polite"></div>
     <div class="oo-area"><div class="oo-scorri" tabindex="0" aria-label="${t("Grafico ora per ora: scorri a destra e a sinistra")}"></div>
       <div class="oo-asse oo-asse-s"></div><div class="oo-asse oo-asse-d"></div></div>
-    <div class="legend oo-leg"><span><i style="background:var(--c-temp)"></i>${t("Temperatura")}</span><span><i style="background:var(--c-vento)"></i>${t("Vento in quota")}</span><span><i style="background:#0ea5e9"></i>${t("Neve caduta (cm/h)")}</span><span><i style="background:var(--c-hs)"></i>${t("Neve al suolo")}</span><span><i class="oo-l-prev"></i>${t("Previsto")}</span><span><i class="oo-l-buco"></i>${t("Dato mancante")}</span></div>
+    <div class="legend oo-leg"><span><i style="background:var(--c-temp)"></i>${t("Temperatura")}</span><span><i style="background:var(--c-vento)"></i>${t("Vento in quota")}</span><span><i style="background:#0ea5e9"></i>${t("Neve caduta (cm/h)")}</span><span><i style="background:var(--c-hs)"></i>${t("Neve al suolo")}</span><span><i class="oo-l-tg"></i>${t("Gradiente nel manto (striscia in alto)")}</span><span><i class="oo-l-prev"></i>${t("Previsto")}</span><span><i class="oo-l-buco"></i>${t("Dato mancante")}</span></div>
     <p class="small oo-nota"></p>
   </div>`;
 }
@@ -81,6 +87,14 @@ function svg(spot, dati){
     buchi += `<rect class="oo-buco" x="${i * px}" y="${top - 4}" width="${(j - i + 1) * px}" height="${bot - top + 4}"><title>${t("Dato non disponibile")}</title></rect>`;
     i = j;
   }
+  // striscia del gradiente termico nel manto (sotto le frecce del vento): giallo = medio-debole, arancio = medio, rosso = forte
+  let striscia = "";
+  if(dati.tg) for(let i = 0; i < lista.length; i++){
+    const c = classe(dati.tg[i]); if(!c || c.k === "debole") continue;
+    let j = i; while(j + 1 < lista.length && classe(dati.tg[j + 1]) && classe(dati.tg[j + 1]).k === c.k) j++;
+    striscia += `<rect x="${i * px}" y="23" width="${(j - i + 1) * px}" height="5" rx="2" class="oo-tg oo-tg-${c.k}"/>`;
+    i = j;
+  }
   lista.forEach((o, i) => {
     const loc = romaLocale(o.t), h = loc.slice(11, 13);
     if(h === "00") griglia += `<line x1="${i * px}" x2="${i * px}" y1="${top - 4}" y2="${bot}" class="oo-g0"/><text x="${i * px + 3}" y="${H - 9}" class="oo-tx oo-gl">${esc(etichettaGiorno(loc.slice(0, 10)))}</text>`;
@@ -99,7 +113,7 @@ function svg(spot, dati){
   const zeroY = ty(0);
   return {W, H, html: `<svg class="oo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("Ora per ora di {spot}: temperatura, vento, neve caduta e neve al suolo, {n} ore", {spot: spot.name, n: lista.length}))}">
     <defs><pattern id="${id}-r" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="oo-r0"/><line x1="0" y1="0" x2="0" y2="8" class="oo-r1"/></pattern></defs>
-    ${fondo}${buchi}${griglia}
+    ${fondo}${buchi}${griglia}${striscia}
     ${zeroY > top && zeroY < bot ? `<line x1="0" x2="${W}" y1="${zeroY}" y2="${zeroY}" class="oo-zero"/>` : ""}
     ${hsArea ? `<path d="${hsArea}" class="oo-hs"/>` : ""}${barre}
     <path d="${linea(lista, "g", x, v => bot - alto * v / wmax)}" class="oo-g"/>
@@ -111,7 +125,7 @@ function svg(spot, dati){
   </svg>`, assi: {tmin: tmin - 2, tmax: tmax + 2, hmax, wmax}};
 }
 
-function lettura(o, adesso){
+function lettura(o, adesso, tg){
   if(!o) return "";
   const loc = romaLocale(o.t), r = o.r || {};
   const tipo = o.prev ? `<span class="oo-pv">${t("Previsto")}</span>` : o.t === adesso ? `<span class="oo-ad">${t("Adesso")}</span>` : `<span class="oo-rg">${t("Registrato")}</span>`;
@@ -121,8 +135,42 @@ function lettura(o, adesso){
       <div><span>${t("Temp.")}</span><b>${r.t != null ? r1(r.t) + "°" : nd}</b></div>
       <div><span>${t("Neve caduta")}</span><b>${r.n != null ? r1(r.n) + " cm" : nd}</b></div>
       <div><span>${t("Al suolo")}</span><b>${r.hs != null ? r0(r.hs) + " cm" : nd}</b></div>
+      <div><span>${t("Gradiente nel manto")}</span><b>${tg != null ? `${Math.round(tg)} °C/m <em class="oo-tgc oo-tg-${classe(tg).k}">${nomeClasse(classe(tg))}</em>` : nd}</b></div>
       <div class="oo-lw"><span>${t("Vento in quota")}</span>${r.w != null ? ventoIcona(r.w, r.d, "mini") : nd}${r.g != null ? `<em>${t("raffiche")} ${inUnita(r.g)} ${etichettaUnita()}</em>` : ""}</div>
     </div>`;
+}
+
+/* riquadro del gradiente termico: valori, livello di attenzione, confronto con il bollettino */
+const nGradi = v => v == null ? "—" : Math.round(v) + " °C/m";
+function gradienteHTML(spot, A, dati, stato){
+  const titolo = `<h4>${t("Gradiente termico nel manto")} <span>${t("stima")}</span></h4>`;
+  if(!A.ok) return `<div class="oo-gr oo-gr-0">${titolo}<p>${A.motivo === "neve" ? t("Meno di {cm} cm di neve alla quota dello spot: il gradiente non si calcola.", {cm: 10}) : t("Dati insufficienti per calcolare il gradiente.")}</p></div>`;
+  const giorni = A.striscia10 >= 24 ? Math.floor(A.striscia10 / 24) : 0;
+  const futuro = A.striscia10Futuro >= 24 && A.striscia10Passato < 24;
+  let msg;
+  if(A.livello === 2) msg = `<p class="oo-gr-a">⚠️ ${A.striscia20 >= 48 ? t("Gradiente forte (≥ 20 °C/m) per {h} ore", {h: A.striscia20}) : t("Gradiente ≥ 10 °C/m per {g} giorni di fila", {g: giorni})}${futuro ? " " + t("(previsto nei prossimi giorni)") : ""}: ${t("condizioni favorevoli al metamorfismo costruttivo e alla brina di profondità alla base del manto. Se poi verrà coperta da nuova neve diventa uno strato debole persistente: il pericolo valanghe può aumentare.")}</p>`;
+  else if(A.livello === 1) msg = `<p class="oo-gr-a">⚠️ ${t("Gradiente ≥ 10 °C/m per {h} ore di fila", {h: A.striscia10})}${futuro ? " " + t("(previsto nei prossimi giorni)") : ""}: ${t("possibile inizio di crescita di cristalli sfaccettati. Da seguire nei prossimi giorni.")}</p>`;
+  else msg = `<p>${t("Nessun gradiente ≥ 10 °C/m prolungato (almeno 24 ore): niente segnali di metamorfismo costruttivo dal calcolo.")}</p>`;
+  // confronto con il bollettino ufficiale: solo quello che c'è scritto
+  const av = (() => { try{ return avForSpot(spot); }catch(e){ return null; } })();
+  const pwl = av && av.exact && (av.problemi || []).find(x => x.p.problemType === "persistent_weak_layers" && x.quote.length);
+  const boll = av && av.exact ? `<p class="oo-gr-b">${pwl ? "📋 " + t("Il bollettino valanghe segnala strati deboli persistenti alle quote dello spot.") : t("Il bollettino valanghe oggi non segnala strati deboli persistenti alle quote dello spot.")}</p>` : "";
+  const ora = dati.lista.find(o => o.t === dati.adesso), hs = ora && ora.r && ora.r.hs;
+  const c = classe(A.adesso);
+  return `<div class="oo-gr oo-gr-${A.livello}">${titolo}
+    <div class="oo-gr-v">
+      <div><span>${t("Adesso")}</span><b>${nGradi(A.adesso)}</b>${c ? `<em class="oo-tgc oo-tg-${c.k}">${nomeClasse(c)}</em>` : ""}</div>
+      <div><span>${t("Massimo ultimi {n} giorni", {n: Math.max(1, Math.round(A.giorniPassato))})}</span><b>${nGradi(A.maxPassato)}</b></div>
+      <div><span>${t("Massimo prossimi 3 giorni")}</span><b>${nGradi(A.maxFuturo)}</b></div>
+    </div>
+    ${msg}${boll}
+    <details class="oo-gr-d"><summary>${t("Come si calcola")}</summary>
+      <p>${t("Gradiente = (0 °C alla base − temperatura della superficie) ÷ altezza della neve. Alla base si assume 0 °C (suolo non gelato); per la superficie si usa la temperatura media dell'aria delle ultime 24 ore alla quota dello spot ({q} m), mai sopra 0 °C; altezza della neve stimata dal modello{hs}.", {q: spot.elev.toLocaleString(loc()), hs: hs != null ? ` (${t("adesso")} ${Math.round(hs)} cm)` : ""})}</p>
+      <p>${t("Classi: sotto 5 °C/m debole (i grani si arrotondano, il manto si consolida); 5–10 medio-debole; 10–20 medio (cristalli sfaccettati); oltre 20 forte (brina di profondità). Serve che duri giorni, non ore.")}</p>
+      <p>${t("È una stima, non una misura: con cielo sereno di notte la superficie della neve è più fredda dell'aria e il gradiente vero è più alto; dove il manto è sottile (creste, dossi ventati) è più alto che dove la neve è profonda. Non sostituisce il bollettino né un test del manto sul posto.")}</p>
+      ${stato !== "ok" && stato !== "assente" ? `<p>${t("Il calcolo usa le ore già caricate; tornando indietro nel grafico si aggiungono gli ultimi 14 giorni.")}</p>` : ""}
+    </details>
+  </div>`;
 }
 
 /* ---------- comportamento ---------- */
@@ -137,6 +185,9 @@ export function avviaOraPerOra(spot, root){
   const disegna = () => {
     dati = ore(spot); px = PX();
     if(!dati.lista.length){ sc.innerHTML = `<p class="note" style="padding:12px">${t("Dati orari non disponibili.")}</p>`; return false; }
+    const A = analisi(dati.lista, dati.adesso);
+    dati.tg = A.tg;
+    box.querySelector(".oo-grad").innerHTML = gradienteHTML(spot, A, dati, m.stato);
     const g = svg(spot, dati);
     sc.innerHTML = g.html;
     box.querySelector(".oo-asse-s").innerHTML = `<span>${Math.round(g.assi.tmax)}°</span><span>${Math.round(g.assi.tmin)}°</span>`;
@@ -160,7 +211,7 @@ export function avviaOraPerOra(spot, root){
   };
   const mostra = i => {
     const o = dati.lista[i]; if(!o) return;
-    box.querySelector(".oo-lettura").innerHTML = lettura(o, dati.adesso);
+    box.querySelector(".oo-lettura").innerHTML = lettura(o, dati.adesso, dati.tg && dati.tg[i]);
     const cur = sc.querySelector(".oo-cur"); if(cur){ cur.setAttribute("x1", i * px + px / 2); cur.setAttribute("x2", i * px + px / 2); }
   };
   /* storico: si scarica solo quando si va indietro */

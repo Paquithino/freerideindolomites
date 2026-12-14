@@ -1309,3 +1309,27 @@ html[lang="en"] .cover.cv-spot .pills{grid-auto-columns:auto}
 .rd-tutta{margin:8px 0 0;text-align:right}
 @media (max-width:699px){ .rd-slot .rd-vista{width:auto;margin-left:0;border-radius:12px;border:1px solid var(--line)} }
 .pc-pop[hidden]{display:none}
+
+/* ===== GRADIENTE TERMICO NEL MANTO (ora per ora) ===== */
+.oo-gr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.oo-gr h4{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--tx2)}
+.oo-gr h4 span{font-weight:600;text-transform:none;letter-spacing:0;background:var(--bg2);border-radius:999px;padding:1px 7px;margin-left:4px;font-size:11px}
+.oo-gr-1{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 8%,var(--card))}
+.oo-gr-2{border-color:#b91c1c;background:color-mix(in srgb,#b91c1c 8%,var(--card))}
+.oo-gr-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+.oo-gr-v div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.oo-gr-v span{font-size:11.5px;color:var(--tx2)}
+.oo-gr-v b{font-size:17px}
+.oo-gr p{margin:6px 0 0;font-size:13.5px}
+.oo-gr-a{font-weight:600}
+.oo-gr-b{color:var(--tx2)}
+.oo-gr-d{margin-top:6px;font-size:13px}
+.oo-gr-d summary{cursor:pointer;font-weight:600;color:var(--tx2)}
+.oo-gr-d p{font-size:12.5px;color:var(--tx2)}
+.oo-tg-basso{fill:#fcd34d}.oo-tg-medio{fill:#f59e0b}.oo-tg-forte{fill:#b91c1c}
+.oo-tgc{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.oo-tgc.oo-tg-debole{background:var(--bg2);color:var(--tx2)}
+.oo-tgc.oo-tg-basso{background:#fef3c7;color:#78350f}
+.oo-tgc.oo-tg-medio{background:#fed7aa;color:#7c2d12}
+.oo-tgc.oo-tg-forte{background:#fecaca;color:#7f1d1d}
+.oo-l-tg{background:linear-gradient(90deg,#fcd34d 0 33%,#f59e0b 33% 66%,#b91c1c 66%)!important}

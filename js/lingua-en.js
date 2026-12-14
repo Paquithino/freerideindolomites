@@ -605,5 +605,30 @@ export default {
   "Mostra limite neve": "Show snow line",
   "Dissolvenza": "Crossfade",
   "Tastiera: ← → un'immagine, spazio avvia o ferma. Sulla carta: trascina, pizzica o doppio clic per lo zoom.": "Keyboard: ← → one image, space plays or stops. On the map: drag, pinch or double-click to zoom.",
-  "Carta di radar e previsione: trascina per spostarti, pizzica o usa + e − per lo zoom": "Radar and forecast map: drag to move, pinch or use + and − to zoom"
+  "Carta di radar e previsione: trascina per spostarti, pizzica o usa + e − per lo zoom": "Radar and forecast map: drag to move, pinch or use + and − to zoom",
+
+  /* ---------- gradiente termico nel manto ---------- */
+  "Gradiente nel manto (striscia in alto)": "Snowpack gradient (strip at the top)",
+  "Gradiente nel manto": "Snowpack gradient",
+  "Gradiente termico nel manto": "Temperature gradient in the snowpack",
+  "stima": "estimate",
+  "Meno di {cm} cm di neve alla quota dello spot: il gradiente non si calcola.": "Less than {cm} cm of snow at the spot's altitude: the gradient isn't computed.",
+  "Dati insufficienti per calcolare il gradiente.": "Not enough data to compute the gradient.",
+  "Gradiente forte (≥ 20 °C/m) per {h} ore": "Strong gradient (≥ 20 °C/m) for {h} hours",
+  "Gradiente ≥ 10 °C/m per {g} giorni di fila": "Gradient ≥ 10 °C/m for {g} days in a row",
+  "(previsto nei prossimi giorni)": "(forecast for the coming days)",
+  "condizioni favorevoli al metamorfismo costruttivo e alla brina di profondità alla base del manto. Se poi verrà coperta da nuova neve diventa uno strato debole persistente: il pericolo valanghe può aumentare.": "conditions favour kinetic (temperature-gradient) metamorphism and depth hoar at the base of the snowpack. Once buried by new snow it becomes a persistent weak layer: avalanche danger can increase.",
+  "Gradiente ≥ 10 °C/m per {h} ore di fila": "Gradient ≥ 10 °C/m for {h} hours in a row",
+  "possibile inizio di crescita di cristalli sfaccettati. Da seguire nei prossimi giorni.": "faceted crystals may start to grow. Worth following over the next days.",
+  "Nessun gradiente ≥ 10 °C/m prolungato (almeno 24 ore): niente segnali di metamorfismo costruttivo dal calcolo.": "No prolonged gradient ≥ 10 °C/m (at least 24 hours): the calculation shows no sign of kinetic metamorphism.",
+  "Il bollettino valanghe segnala strati deboli persistenti alle quote dello spot.": "The avalanche bulletin reports persistent weak layers at the spot's altitudes.",
+  "Il bollettino valanghe oggi non segnala strati deboli persistenti alle quote dello spot.": "Today the avalanche bulletin reports no persistent weak layers at the spot's altitudes.",
+  "Massimo ultimi {n} giorni": "Max last {n} days",
+  "Massimo prossimi 3 giorni": "Max next 3 days",
+  "Come si calcola": "How it is computed",
+  "Gradiente = (0 °C alla base − temperatura della superficie) ÷ altezza della neve. Alla base si assume 0 °C (suolo non gelato); per la superficie si usa la temperatura media dell'aria delle ultime 24 ore alla quota dello spot ({q} m), mai sopra 0 °C; altezza della neve stimata dal modello{hs}.": "Gradient = (0 °C at the base − surface temperature) ÷ snow depth. The base is assumed at 0 °C (unfrozen ground); for the surface the average air temperature of the last 24 hours at the spot's altitude ({q} m) is used, never above 0 °C; snow depth estimated by the model{hs}.",
+  "adesso": "now",
+  "Classi: sotto 5 °C/m debole (i grani si arrotondano, il manto si consolida); 5–10 medio-debole; 10–20 medio (cristalli sfaccettati); oltre 20 forte (brina di profondità). Serve che duri giorni, non ore.": "Classes: below 5 °C/m weak (grains round, the snowpack consolidates); 5–10 weak-to-moderate; 10–20 moderate (faceted crystals); above 20 strong (depth hoar). It has to last days, not hours.",
+  "È una stima, non una misura: con cielo sereno di notte la superficie della neve è più fredda dell'aria e il gradiente vero è più alto; dove il manto è sottile (creste, dossi ventati) è più alto che dove la neve è profonda. Non sostituisce il bollettino né un test del manto sul posto.": "It's an estimate, not a measurement: on clear nights the snow surface is colder than the air and the real gradient is higher; where the snowpack is thin (ridges, wind-scoured rolls) it is higher than where the snow is deep. It doesn't replace the bulletin or a snowpack test on site.",
+  "Il calcolo usa le ore già caricate; tornando indietro nel grafico si aggiungono gli ultimi 14 giorni.": "The calculation uses the hours already loaded; scrolling back in the chart adds the last 14 days."
 };

@@ -84,4 +84,21 @@ test.describe("Ora per ora: 14 giorni indietro + previsione", () => {
     expect(g.every(x => x < 0), "nessun giorno futuro o di oggi evidenziato").toBe(true);
     await senzaScrollLaterale(page);
   });
+
+  test("gradiente termico nel manto: riquadro con valori e spiegazione, striscia nel grafico, valore nella lettura dell'ora", async ({page, errori}, info) => {
+    await apri(page, "#spot-marmolada", {modo: "completa", storico: conStorico()});
+    const box = page.locator(".o-hour");
+    await box.scrollIntoViewIfNeeded();
+    const g = box.locator(".oo-gr");
+    await expect(g.locator("h4")).toContainText("Gradiente termico nel manto");
+    await expect(g.locator("h4")).toContainText("stima");
+    await expect(g).toHaveClass(/oo-gr-[0-2]/);
+    await expect(g.locator(".oo-gr-v > div")).toHaveCount(3);
+    await expect(g).toContainText(/°C\/m|—/);
+    await g.locator("summary").click();
+    await expect(g.locator(".oo-gr-d")).toContainText("Non sostituisce il bollettino");
+    await expect(box.locator(".oo-lettura")).toContainText("Gradiente nel manto");
+    if(FOTO) await box.screenshot({path: `${FOTO}/${info.project.name}-oo-gradiente.png`});
+    await senzaScrollLaterale(page);
+  });
 });
